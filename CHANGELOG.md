@@ -1,0 +1,119 @@
+# Sunset GP — Changelog
+
+## 2026-12-18
+
+### New: breakable street lamps (Cruise and race tracks)
+- Hit a street lamp at speed and it snaps off at the base, tips over in the direction you hit it, bounces once and lies on the ground. Its light goes out, the lamp glass shatters, and you get sparks and a clang. You also lose some speed and take a little damage. In Cruise it also adds a small "LAMP DOWN +50" combo hit.
+- At a crawl (under about 18 km/h) a lamp is a solid pole you can't push over.
+- The whole pole counts, so a car in the air still hits it.
+- **Cruise:** cops chasing you off-road knock lamps over too. Fallen lamps stay where they fell until you're far away, and a road section you come back to later has its lamps standing again.
+- **Race tracks:** the lamps between the road and the barrier can be knocked over too, including by AI racers. Fallen lamps stay down for the rest of the race, and every new race or restart starts with all of them standing.
+- In multiplayer, knocked-over lamps aren't synced: other players still see them standing.
+
+### Fixed: police cars overlapping
+- Police cars now collide with each other, on the road and off it, so two cops can no longer occupy the same space.
+- A cop that comes up behind another one moves to the other side of the lane instead of driving into it.
+
+### New: Daily Run
+- **One road a day:** a new "Daily Run" button in the main menu. The calendar date picks the world (road, scenery and starting zone), so everyone gets the same route that day. Traffic and street racers still vary between runs.
+- **3-minute score attack:** a 3-2-1 countdown, then 3 minutes to score. Banked combos (near misses, drifts, big air, speed traps) count in full, beating a street racer is worth +2,500 and escaping the cops +1,500 per star. Getting busted costs 2,000, and every 10 m driven adds 1 point. The last 10 seconds turn red and tick.
+- **Police waves:** the cops come at fixed times (0:45 with one car, 1:50 with two), not from your career heat, so every run is fair.
+- **Run HUD:** top right, showing the timer, score and six 30-second blocks that fill in as you drive.
+- **Result card:** your score, eight stats (including your farthest distance off-road) and a **Share** button. On a phone it opens the share sheet; elsewhere it copies a text card to the clipboard:
+  ```
+  Sunset GP · Daily #1 🌅
+  🏁 48,210 pts · ×10 combo
+  🚓 2 escaped · ⚡ 287 km/h
+  🌲 412 m off-road
+  🟩🟩🟨🟩🟥🟩
+  🔥 3-day streak
+  ```
+  Each square is a 30-second block: 🟩 2,500+ points, 🟨 some points, ⬛ none, 🟥 crashed, busted or reset.
+- **Official runs and streaks:** the first finished run of the day is the official one. It's the one you share, and it counts towards your day streak. Later runs are practice and only update today's best. Quitting mid-run doesn't count. The menu button shows today's number, your official score and your streak.
+- Car swapping is disabled during a Daily Run.
+- **Main menu fit:** with five mode buttons, the first one covered the logo's subtitle on landscape screens. In landscape the buttons are now a little shorter, so all five fit below the logo. Portrait layouts keep full-size buttons.
+
+### Improved
+- **Nitro flames:** each exhaust now shoots a layered jet flame: a white-hot core, a blue body, a faint outer plume and a row of shock diamonds, fading out towards the tail. The flame grows in when you hit nitro and flickers smoothly. Neon weather turns it pink as before.
+- **Nitro sparks:** the line of big blue balls left on the road is gone. Small hot sparks fly off around the flame, with a faint heat shimmer behind.
+
+### Changed
+- **Nitro recharge threshold:** when the tank runs dry, nitro locks until it has refilled to 25%, so holding the button no longer spends every drop the moment it trickles back. The nitro bar turns red while locked, and a short beep plays when nitro is ready again.
+
+### Fixed (Cruise, off-road)
+- **Teleporting off-road:** driving across the countryside could pull the car many metres sideways onto a bridge deck, onto the railway track or into a tunnel. Bridges and tunnels now only hold the car when it is actually on the deck or inside the tunnel.
+- **Teleporting into tunnels from the mountain:** driving over a hill above a tunnel no longer drops you into it.
+- **Invisible bridge walls:** the walls on bridges reached all the way to the sky. They are now as tall as the railings (about 1.3 m), so a car in the air can sail over the edge and fall.
+- **Trees had no collision:** trees, palms, large boulders, pagodas and wind turbines now stop the car, and hitting one at speed causes damage. Bushes, grass and flowers can still be driven through.
+- **Police "evaded" right away off-road:** the cops now leave the road and chase you across open country, going around trees, buildings and lakes. They rejoin the road when you do. If you're already off-road when a chase starts, they come at you across the fields. You can still escape by getting 420 m clear.
+
+## 2026-12-12
+
+### New (Cruise)
+- **Combos:** near misses (+60), oncoming near misses (+100), drifts (scored by length and angle), big air and fast speed-camera passes each add to a combo, up to ×10. Stop scoring for 4 seconds and the combo banks into heat (points × multiplier ÷ 25). Crashing, getting busted or resetting the car loses it.
+- **Speed cameras:** roadside camera posts every 1.3–2.6 km. Passing one flashes it and shows your speed and your all-time best. Passes at 140 km/h or more also add a "SPEED TRAP" combo hit. The HUD shows the distance to the next camera.
+- **Drive summary:** leaving Cruise after at least 300 m shows a card with distance, time, top speed, best combo, near misses, races won, cops escaped and heat earned. "Drive again", or Enter, starts a new drive.
+- **Three new cars:**
+  - **HOT HATCH:** short and nimble, with the best grip and a lower top speed.
+  - **KAIDO R:** a four-door JDM tuner sedan with a tall rear wing and a loose, drift-happy rear.
+  - **TERRA 4X4:** a lifted rally wagon with big tyres, arch flares, a roof rack and a lamp bar. It barely slows down on grass and gravel.
+  - All three are in the main menu and the multiplayer lobby.
+- **Change car mid-drive:** press **V** in Cruise to cycle cars (**Shift+V** goes back), or pick one under "CHANGE CAR" in the pause menu. You keep your position and speed, and the new car arrives undamaged. Swapping is blocked during street races and in multiplayer.
+- Traffic now includes the new bodies, and the police drive white KAIDO R sedans.
+
+### Mobile controls
+- **Analog steering:** put a thumb down anywhere on the left side of the screen and slide left or right. The steering pad jumps to your thumb, and how far you slide sets how hard you steer.
+- **Buttons:** gas, brake, a new **DRIFT** (handbrake) button and nitro sit in a thumb arc on the right. Each lights up while pressed.
+- **Top buttons:** pause, camera, reset car, change car (Cruise only) and fullscreen. Fullscreen also locks to landscape where the browser allows it.
+- **AUTO-ACCELERATE** option in Settings (touch devices only). Brake still works.
+- **Phone HUD:** the speedometer becomes a compact readout with a nitro bar so it no longer covers the buttons. The Cruise panel and minimap are smaller.
+- Short vibration on crashes (Android).
+- Supports notched screens (safe-area insets).
+- A "rotate your phone" hint and a non-overlapping layout in portrait.
+- Compact pause and summary screens on short displays.
+
+## 2026-12-10
+
+### New
+- **Police chases (Cruise).** The cops come after you each time your heat passes a multiple of 300.
+  - They spawn behind you with a WANTED banner and a siren that gets louder as they close in.
+  - **Number of cops:** 1 at first, up to 3 at high heat.
+  - **Cop cars:** white, with a flashing red/blue light bar.
+  - **How they drive:** slightly slower than your top speed. They slow for bends, weave round traffic and try to ram you.
+  - **Escape:** get 420 m clear and they give up ("EVADED"). You keep your heat.
+  - **Busted:** stay stopped next to a cop for 2.5 s and you lose 150 heat.
+  - **HUD:** shows WANTED stars and a "LOSE THEM %" bar.
+  - Street races are locked while you're wanted.
+  - Hard crashes into traffic add +10 heat.
+- **Sakura Valley zone (Cruise).** A Japanese countryside zone between the green valleys and the coast, announced with a "SAKURA VALLEY" banner.
+  - **Trees:** cherry trees line the road and fill the groves, with falling petals and pink petals scattered on the road.
+  - **Rivers:** winding through the valley. The road crosses them on red-railed bridges, and red arched footbridges cross them elsewhere.
+  - **Ponds:** with lily pads, lotus flowers, stones and stone lanterns.
+  - **Volcano:** a snow-capped volcano on the horizon. It is faceted, with ridges, gullies, a ragged crater rim and snow that tints with the sky.
+  - **Hamlets:** tiled-roof houses with white walls behind stone walls and wooden fences. Their windows glow at night.
+  - **Shrines and landmarks:** roadside shrines with a torii, stone steps, lanterns and a small hall. Torii gates over the road, glowing stone lanterns and distant pagodas.
+  - **Ground:** rice-paddy patchwork, boulders along riverbanks and bright green grass.
+- **Isometric camera.** Pressing C now cycles chase → far → cockpit → isometric. The isometric view is a fixed diagonal from above that looks ahead of the car, and switches to the far camera inside tunnels.
+- **Planes.** An airliner occasionally crosses the sky far away, leaving a contrail that fades.
+  - **How often:** about every 1.5–3 minutes.
+  - **Weather:** at night it shows a blinking light; none appear in rain.
+- **Showcase screenshots.** Eleven 1920×1080 shots in the project root (`sunset-gp-01…11.png`): Sakura Valley, police chase, cherry road, Sakura at night, neon coast, rainy city, isometric camera, snowy bike, race start, autumn road and a street-race challenger.
+
+### Improved
+- **Engine sound.** Rebuilt from individual cylinder firings, so it has a lumpy idle and a soft burble when you lift off.
+  - Each vehicle has its own character: V8 muscle, V6 GT, V12 ROSSO 88 and a four-cylinder bike.
+  - The tone is warm rather than aggressive, and revs drop realistically on each upshift.
+- **Drift and tyre sounds.** A natural tyre screech over a low rubber scrub, plus a gravel crunch when you drive off the tarmac.
+- **Wet roads.** Reflections are now thin, flickering streaks instead of plastic-looking blobs. The road is darker and rippled.
+- **Nitro feel.** The camera eases back, shakes gently and blurs slightly at the screen edges while boosting.
+- **Main menu.** Cruise is now the first button, and Enter starts Cruise. Cruise is also listed first in the multiplayer lobby.
+
+### Fixed
+- Cruise built the first 1.3 km of road before choosing the starting zone, which could give that stretch the wrong terrain heights.
+- A police car that overshot a stopped player would park ahead of them forever. It now reverses back to the player.
+
+### Performance
+- **Rendering:** Sakura Valley renders as fast as the green zone.
+- **Scenery streaming:** new valley scenery takes about 3 ms longer per chunk (14 vs 11 ms). This only happens while new scenery streams in, not every frame.
+- **Wet-road rework:** about 0.5 ms per frame.
+- **Planes:** 2 draw calls while one is visible.
