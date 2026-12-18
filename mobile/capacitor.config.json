@@ -9,5 +9,6 @@
   "ios": {
     "backgroundColor": "#0c1022",
     "contentInset": "never"
-  }
+  },
+  "loggingBehavior": "none"
 }

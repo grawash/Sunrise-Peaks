@@ -76,7 +76,11 @@ body.touchui #dhud{top:calc(env(safe-area-inset-top) + 58px);right:12px;padding:
 body.tilt #ttilt{display:block}body.tilt #tsteer{display:none}
 body.touchui.tilt #touch #tbrk{right:auto;left:calc(22px + env(safe-area-inset-left));bottom:16px;width:92px;height:92px}
 body.touchui.tilt #touch #tdrift{right:auto;left:calc(132px + env(safe-area-inset-left));bottom:28px}
+body.touchui.tilt #touch #tn2o{right:auto;left:calc(36px + env(safe-area-inset-left));bottom:120px;width:64px;height:64px}
+body.touchui.tilt #touch #tgas{right:calc(18px + env(safe-area-inset-right));bottom:18px;width:104px;height:104px}
+body.touchui.tilt #gauge{bottom:140px}
 body.app #mpb,body.app #fullBtn,body.app #tifs{display:none!important}
+#adpriv{display:none}body.adpriv #adpriv{display:inline-block}
 #combo{left:0;right:0;top:9%;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 #combo .cm{font-size:52px;font-weight:900;font-style:italic;line-height:1;color:#ffd27a;letter-spacing:-1px}
 #combo .cp{font-size:22px;font-weight:800;letter-spacing:2px;color:#fff;font-variant-numeric:tabular-nums}
@@ -1233,6 +1237,7 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
   <div id="psp"><div class="sl">GRAPHICS</div><div class="wx" id="gfx"><button data-g="quality">QUALITY</button><button data-g="perf">PERFORMANCE</button></div>
     <div class="sd" id="gfxd"></div><div class="sl" style="margin-top:14px">FPS COUNTER</div><div class="wx" id="fpsw"><button data-f="0">OFF</button><button data-f="1">ON</button></div><div class="tonly"><div class="sl" style="margin-top:14px">AUTO-ACCELERATE</div><div class="wx" id="agw" style="justify-content:center"><button data-a="0">OFF</button><button data-a="1">ON</button></div><div class="sl" style="margin-top:14px">STEERING</div><div class="wx" id="stw" style="justify-content:center"><button data-s="tilt">TILT</button><button data-s="touch">TOUCH</button></div><div id="tsensw"><div class="sl" style="margin-top:14px">TILT SENSITIVITY</div><div class="wx" id="tsw" style="justify-content:center"><button data-t="0">LOW</button><button data-t="1">MEDIUM</button><button data-t="2">HIGH</button></div></div></div><div class="sl" style="margin-top:14px">MUSIC</div><div class="wx" id="musw"><button data-u="0">OFF</button><button data-u="0.35">LOW</button><button data-u="0.7">MEDIUM</button><button data-u="1">HIGH</button></div>
     <div id="radio"><button id="prevSong" aria-label="Previous song">‹</button><div><span id="songNo"></span><b id="songName"></b></div><button id="nextSong" aria-label="Next song">›</button></div>
+    <button class="btn alt" id="adpriv" style="margin:18px 0 0">AD PRIVACY</button>
     <button class="btn alt" id="pback" style="margin:26px 0 0">BACK</button></div></div>
 <section id="photo" hidden aria-label="Photo Mode" role="dialog" aria-modal="true" tabindex="-1">
   <div id="phFinder" aria-hidden="true"><div id="phLines" hidden></div></div>
@@ -6798,6 +6803,9 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if((state==='race'||state==='countdown'||state==='cruise')&&!pauseUI&&!(typeof NET!=='undefined'&&NET.inGame))setPause(true);
     for(const k in keys)keys[k]=false;if(typeof AC!=='undefined'&&AC&&AC.state==='running')AC.suspend().catch(()=>{})}
   else if(typeof AC!=='undefined'&&AC&&AC.state==='suspended')AC.resume().catch(()=>{})});
+// app shell: silence the game while a full-screen ad is up
+window.SGP_audio=on=>{if(typeof AC==='undefined'||!AC)return;if(on){if(AC.state==='suspended')AC.resume().catch(()=>{})}else if(AC.state==='running')AC.suspend().catch(()=>{})};
+$('adpriv').onclick=e=>{e.stopPropagation();window.SGP_privacy?.()};
 // Android back button (called by the app shell): close whatever is open, pause/resume a drive; false = nothing to close (leave the app)
 window.SGP_back=()=>{
   const dlg=document.querySelector('dialog[open]');if(dlg){if(dlg.id==='garage')$('gCancel').click();else dlg.close();return true}
@@ -7584,7 +7592,7 @@ const bloomSetSize=bloom.setSize.bind(bloom);let bloomF=1;bloom.setSize=(w,h)=>b
 let GFX=localStorage.getItem('sgp_gfx')==='perf'?'perf':'quality';
 const GFXD={quality:'Full resolution, sharper shadows and 4× anti-aliasing.',perf:'Lower resolution and lighter effects for smoother driving.'};
 function applyGfx(m){GFX=m;try{localStorage.setItem('sgp_gfx',m)}catch(_){}const pf=m==='perf';
-  PR=pf?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,1.5);bloomF=pf?.5:1;renderer.setPixelRatio(PR);
+  PR=pf?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,1.5);bloomF=pf?.5:1;if(DYN){DYN.slow=DYN.good=0;DYN.failT=-1e9}renderer.setPixelRatio(PR);
   for(const t of[composer.renderTarget1,composer.renderTarget2]){t.samples=pf?2:4;t.dispose()}
   outPass.enabled=!pf;const fm=finalPass.material;if(pf)fm.defines.FUSED='';else delete fm.defines.FUSED;fm.needsUpdate=true;
   const sz=pf?1024:2048;if(sun.shadow.mapSize.x!==sz){sun.shadow.mapSize.set(sz,sz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
@@ -7592,6 +7600,16 @@ function applyGfx(m){GFX=m;try{localStorage.setItem('sgp_gfx',m)}catch(_){}const
   for(const G of[GRASS,FLOWERS])if(G)for(const t of G.userData.tiles)t.count=pf?Math.round(t.userData.n*.6):t.userData.n;
   composer.setPixelRatio(PR);onResize();
   document.querySelectorAll('#gfx button').forEach(b=>b.classList.toggle('on',b.dataset.g===m));const d=document.getElementById('gfxd');if(d)d.textContent=GFXD[m]}
+// Phones: when the frame rate drops during a drive, render at a lower resolution until it recovers.
+var DYN={slow:0,good:0,failAt:0,failT:-1e9};
+function prMax(){return GFX==='perf'?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,1.5)}
+function setPR(v){PR=v;renderer.setPixelRatio(PR);composer.setPixelRatio(PR);onResize()}
+function dynRes(fps,now){
+  if(!TOUCHUI||photo?.active||pauseUI||document.hidden||(state!=='race'&&state!=='cruise')){DYN.slow=DYN.good=0;return}
+  const max=prMax(),min=Math.min(.7,max);
+  if(fps<48){DYN.good=0;if(++DYN.slow>=3&&PR>min+.01){DYN.failAt=PR;DYN.failT=now;setPR(Math.max(min,PR-.15));DYN.slow=0}}
+  else if(fps>57){DYN.slow=0;if(++DYN.good>=16&&PR<max-.01){const up=Math.min(max,PR+.1);if(now-DYN.failT>45000||up<DYN.failAt-.01)setPR(up);DYN.good=0}}
+  else DYN.slow=DYN.good=0}
 function onResize(){if(photo?.active){photo.resize();return}camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)}
 applyGfx(GFX);
 addEventListener('resize',onResize);
@@ -9752,7 +9770,7 @@ function updatePlanes(dt){const S=PLN;S.g.position.copy(camera.position);S.t+=dt
     S.age[i*2]=S.age[i*2+1]=si<0?1:Q.a/26}
   S.tg.attributes.position.needsUpdate=true;S.tg.attributes.age.needsUpdate=true}
 function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.05);last=now;
-  fpsN++;if(now-fpsT>500){if(fpsOn)$('fps').textContent=Math.round(fpsN*1000/(now-fpsT))+' FPS · '+(GFX==='perf'?'PERFORMANCE':'QUALITY');fpsN=0;fpsT=now}
+  fpsN++;if(now-fpsT>500){const fps=fpsN*1000/(now-fpsT);dynRes(fps,now);if(fpsOn)$('fps').textContent=Math.round(fps)+' FPS · '+(GFX==='perf'?'PERFORMANCE':'QUALITY')+(PR<prMax()-.01?' · '+Math.round(PR/prMax()*100)+'% RES':'');fpsN=0;fpsT=now}
   pad.tick(now,dt);
   if(garage.active){garage.frame();return}
   if(photo.active){photo.frame(dt);return}

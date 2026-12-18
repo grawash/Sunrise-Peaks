@@ -20,6 +20,24 @@ Native settings already made:
 | Orientation | landscape only (`sensorLandscape`) | landscape only |
 | Full screen | status and navigation bars hidden (`MainActivity.java`) | status bar hidden, `UIRequiresFullScreen` |
 | Screen stays on | `FLAG_KEEP_SCREEN_ON` | `isIdleTimerDisabled` (`AppDelegate.swift`) |
+| Frame rate | asks for the screen's top refresh rate (90/120 Hz) | ProMotion is used automatically |
+
+## Ads (AdMob)
+
+`ads.config.json` holds the ad unit IDs and the rules for when ads show. For now it uses **Google's test ads**, which are safe to tap.
+
+- **When ads show:** a full-screen ad sometimes appears when the player taps a button on a results screen (race results, Drive Over, Daily Run). The button does its job once the ad is closed. Ads never show during a drive.
+- **How often:** not in the first 3 minutes after launch, at least 3 minutes apart, and only after 2 or more results screens. Change this under `rules`.
+- **Consent:** on launch the app asks Google's consent tool whether the player needs a consent form (EU/UK and some US states) and shows it if so. Where the law requires a way to change that choice later, an **AD PRIVACY** button appears in Settings. On iPhones the app then shows Apple's tracking prompt.
+- **Sound:** the game goes silent while an ad is on screen.
+
+To go live:
+1. Create an AdMob account, add the Android and iOS apps, and make an **interstitial** ad unit for each.
+2. Put the ad unit IDs in `ads.config.json` and set `"testing": false`.
+3. Put the **app IDs** (the ones with `~`) in `android/app/src/main/res/values/strings.xml` (`admob_app_id`) and in `ios/App/App/Info.plist` (`GADApplicationIdentifier`).
+4. In AdMob, under Privacy & messaging, create a GDPR message and a US states message. Without them, the consent form can't appear and the app only requests non-personalised ads.
+5. On iOS, add the rest of Google's SKAdNetwork IDs to `Info.plist` (see Google's iOS quick-start guide).
+6. Test a release build on your own phone with test ads still on. Tapping your own live ads can get the AdMob account banned.
 
 ## Everyday use
 

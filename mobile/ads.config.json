@@ -1,0 +1,14 @@
+{
+  "testing": true,
+  "android": {
+    "interstitial": "ca-app-pub-3940256099942544/1033173712"
+  },
+  "ios": {
+    "interstitial": "ca-app-pub-3940256099942544/4411468910"
+  },
+  "rules": {
+    "firstAfterSec": 180,
+    "minGapSec": 180,
+    "minBreaks": 2
+  }
+}

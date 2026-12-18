@@ -2,6 +2,20 @@
 
 The game was called Sunset GP until 2026-12-18. Older entries below use that name.
 
+## 2026-12-19
+
+### New: ads in the phone app (AdMob)
+- **Full-screen ads at breaks:** an ad can appear when you tap a button on a results screen, and the button does its job once the ad is closed. Ads never show during a drive, not in the first 3 minutes, at least 3 minutes apart, and only after 2 or more results screens.
+- **Consent:** players who need one get Google's consent form, and an AD PRIVACY button in Settings lets them change their choice. iPhones also show Apple's tracking prompt.
+- **Test ads for now:** the app uses Google's test ads until real AdMob IDs are set (see `mobile/README.md`).
+- **Sound:** the game goes silent while an ad is up.
+
+### Changed
+- **Tilt layout:** nitro moved to the left, above brake and next to drift. Gas is alone on the right and a little bigger, and the speedometer moved down into the freed space.
+- **Smoother frame rate in the app:** Android apps often get 60 Hz by default, while Chrome gets 90 or 120 Hz. The app now asks for the screen's highest refresh rate.
+- **Adaptive resolution on phones:** if the frame rate drops below about 48 fps during a drive, the game lowers the resolution in steps, down to 70%. It raises it again once things are smooth. The FPS counter shows the current resolution when it's lowered.
+- **Less overhead in the app:** the game's log messages are no longer passed to Android.
+
 ## 2026-12-18
 
 ### Renamed: Sunrise Peaks (formerly Sunset GP)
