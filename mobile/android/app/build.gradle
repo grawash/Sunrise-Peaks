@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.grawash.sunsetgp"
+    namespace = "com.grawash.sunrisepeaks"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.grawash.sunsetgp"
+        applicationId "com.grawash.sunrisepeaks"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
         versionName "1.0"

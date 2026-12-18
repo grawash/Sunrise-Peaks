@@ -36,7 +36,7 @@ Run `npm run sync` after every change to `index.html`.
 
 ## Before the first store upload
 
-1. **App name and ID.** They're `Sunset GP` / `com.grawash.sunsetgp` for now, set in `capacitor.config.json`. The ID can't change after the first upload, so settle the final name first. To change the ID, edit `capacitor.config.json` and `android/app/build.gradle` (`namespace`, `applicationId`), move `MainActivity.java` to the matching package folder, and set the bundle ID in Xcode.
+1. **App name and ID.** They're `Sunrise Peaks` / `com.grawash.sunrisepeaks`, set in `capacitor.config.json`. The ID can't change after the first upload. To change it before then, edit `capacitor.config.json` and `android/app/build.gradle` (`namespace`, `applicationId`), move `MainActivity.java` to the matching package folder, and set the bundle ID in Xcode.
 2. **Icon and splash screen.** Put a 1024×1024 `icon.png` and a 2732×2732 `splash.png` in `assets/`, then run `npx @capacitor/assets generate`.
 3. **Share link.** Build with the store or website link, for example `$env:SGP_SHARE_URL="https://example.com/game"; npm run sync`.
 4. **Android signing.** Create an upload key with `keytool -genkey -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`. Keep it outside git, because `*.jks` is ignored. Then build a release bundle in Android Studio (Build → Generate Signed App Bundle).

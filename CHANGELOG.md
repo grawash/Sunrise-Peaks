@@ -1,6 +1,16 @@
-# Sunset GP — Changelog
+# Sunrise Peaks — Changelog
+
+The game was called Sunset GP until 2026-12-18. Older entries below use that name.
 
 ## 2026-12-18
+
+### Renamed: Sunrise Peaks (formerly Sunset GP)
+- **Why:** "Sunset GP" was too close to Sunrise GP, an existing retro arcade racer on Switch, Steam, Xbox and PlayStation.
+- **Logo:** the menu logo reads SUNRISE PEAKS, drawn in the same blocky italic letters as before, with new R, I, A and K. The Japanese line under it is now サンライズ・ピークス, shown in the device's own Japanese font, since the old built-in font only had the old title's characters.
+- **In the game:** the start gantry and the flag banners on the race tracks, the default number plate (now SUNRISE), the tab title, the garage header, Daily Run share text and photo-mode file names.
+- **App:** named Sunrise Peaks, with app ID `com.grawash.sunrisepeaks`.
+- **Saves are kept:** stored progress and settings still use the same internal keys, so nothing is lost.
+- **Not yet updated:** the showcase screenshots (`sunset-gp-01…11.png`) and the thumbnail still show the old logo.
 
 ### New: phone build (Android + iOS)
 - **App project:** the new `mobile/` folder wraps the game into Android and iOS apps with Capacitor. See `mobile/README.md`. The apps run in landscape and full screen, and keep the screen on.

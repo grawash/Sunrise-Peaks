@@ -1,5 +1,5 @@
 {
-  "name": "sunset-gp-mobile",
+  "name": "sunrise-peaks-mobile",
   "private": true,
   "version": "1.0.0",
   "description": "Phone build of the game (Android + iOS) via Capacitor. The game itself lives in ../index.html.",

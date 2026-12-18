@@ -1,4 +1,4 @@
-package com.grawash.sunsetgp;
+package com.grawash.sunrisepeaks;
 
 import android.os.Bundle;
 import android.view.WindowManager;
