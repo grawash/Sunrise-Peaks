@@ -2,6 +2,23 @@
 
 ## 2026-12-18
 
+### New: phone build (Android + iOS)
+- **App project:** the new `mobile/` folder wraps the game into Android and iOS apps with Capacitor. See `mobile/README.md`. The apps run in landscape and full screen, and keep the screen on.
+- **No multiplayer in the app for now:** the Multiplayer button and the fullscreen buttons are hidden, and invite links are ignored.
+- **Android back button:** closes menus and pop-ups, pauses or resumes a drive, and leaves the app from the main menu.
+- **Saves survive storage wipes:** heat, the Daily streak, the garage and settings are also kept in native storage and restored if the phone clears the app's web storage.
+- **Daily Run share cards** in the app only carry a link once one is set at build time, instead of the app's internal `localhost` address.
+
+### New: tilt steering (phones)
+- **Steer by tilting:** turn the phone like a steering wheel. It's the default on touch screens and works in either landscape direction, however far back you hold the phone.
+- **Settings:** Settings → Steering switches between Tilt and Touch. Tilt Sensitivity sets full lock at about 34°, 25° or 18°, and there's a small dead zone around centre.
+- **Re-centring:** the straight-ahead position is taken from how you're holding the phone when a drive starts or resumes.
+- **Tilt layout:** with tilt on, the touch wheel goes away. Brake and drift move under your left thumb, gas and nitro stay on the right, and a small indicator at the bottom shows how far you're steering.
+- **iPhone permission:** iPhones ask for motion permission on the first tap. If it's refused, or the phone has no tilt sensor, the game switches to touch steering and says so.
+
+### Changed
+- **Auto-pause:** switching apps or tabs, taking a call or locking the screen now pauses the drive and silences the audio.
+
 ### New: breakable street lamps (Cruise and race tracks)
 - Hit a street lamp at speed and it snaps off at the base, tips over in the direction you hit it, bounces once and lies on the ground. Its light goes out, the lamp glass shatters, and you get sparks and a clang. You also lose some speed and take a little damage. In Cruise it also adds a small "LAMP DOWN +50" combo hit.
 - At a crawl (under about 18 km/h) a lamp is a solid pole you can't push over.

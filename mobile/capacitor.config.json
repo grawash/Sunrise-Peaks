@@ -1,0 +1,13 @@
+{
+  "appId": "com.grawash.sunsetgp",
+  "appName": "Sunset GP",
+  "webDir": "www",
+  "backgroundColor": "#0c1022",
+  "android": {
+    "backgroundColor": "#0c1022"
+  },
+  "ios": {
+    "backgroundColor": "#0c1022",
+    "contentInset": "never"
+  }
+}

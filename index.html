@@ -71,6 +71,12 @@ body.touchui #dhud{top:calc(env(safe-area-inset-top) + 58px);right:12px;padding:
 #dres .btn{margin:4px 6px}
 @media(max-width:700px),(max-height:520px){#dgrid{grid-template-columns:repeat(4,1fr);gap:6px}#dgrid .st{padding:6px 8px}#dgrid .st b{font-size:17px}#dres h1{font-size:54px!important}#dshare{font-size:12px;margin-bottom:10px}#dsquares i{width:22px;height:22px}}
 @media(max-height:430px){#dshare{display:none}#dres .tag{margin:2px 0 6px}#dres #dkind{margin:0}#dgrid{margin-bottom:8px}#dgrid .st{padding:4px 8px}#dgrid .st b{font-size:15px}#dres h1{font-size:40px!important}#dsquares i{width:16px;height:16px;border-radius:4px}#dres .btn{padding:12px 30px;font-size:17px}}
+#ttilt{display:none;position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));width:132px;height:6px;margin-left:-66px;border-radius:3px;background:#0b132a90;border:1px solid #e7efff55;pointer-events:none}
+#ttilt i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #ffc33888}
+body.tilt #ttilt{display:block}body.tilt #tsteer{display:none}
+body.touchui.tilt #touch #tbrk{right:auto;left:calc(22px + env(safe-area-inset-left));bottom:16px;width:92px;height:92px}
+body.touchui.tilt #touch #tdrift{right:auto;left:calc(132px + env(safe-area-inset-left));bottom:28px}
+body.app #mpb,body.app #fullBtn,body.app #tifs{display:none!important}
 #combo{left:0;right:0;top:9%;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 #combo .cm{font-size:52px;font-weight:900;font-style:italic;line-height:1;color:#ffd27a;letter-spacing:-1px}
 #combo .cp{font-size:22px;font-weight:800;letter-spacing:2px;color:#fff;font-variant-numeric:tabular-nums}
@@ -1226,7 +1232,7 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
   <div id="pcar"><div class="sl">CHANGE CAR</div><div class="wx" id="pvehs" style="flex-wrap:wrap;justify-content:center;max-width:720px;margin:12px auto 26px"><button data-v="gt">GT COUPE</button><button data-v="muscle">MUSCLE</button><button data-v="wedge">ROSSO 88</button><button data-v="hatch">HOT HATCH</button><button data-v="sedan">KAIDO R</button><button data-v="rally">TERRA 4X4</button><button data-v="bike">BIKE</button></div></div>
   <div id="pmain"><button class="btn" id="presume">RESUME</button><button class="btn alt" id="pphoto"><svg><use href="#i-shutter"/></svg>PHOTO MODE<kbd>F</kbd></button><button class="btn alt" id="pseto">SETTINGS</button><button class="btn alt" id="pmenu">MAIN MENU</button></div><div id="padPause">D-pad to move &nbsp; · &nbsp; A / × to select &nbsp; · &nbsp; B / ○ to return</div>
   <div id="psp"><div class="sl">GRAPHICS</div><div class="wx" id="gfx"><button data-g="quality">QUALITY</button><button data-g="perf">PERFORMANCE</button></div>
-    <div class="sd" id="gfxd"></div><div class="sl" style="margin-top:14px">FPS COUNTER</div><div class="wx" id="fpsw"><button data-f="0">OFF</button><button data-f="1">ON</button></div><div class="tonly"><div class="sl" style="margin-top:14px">AUTO-ACCELERATE</div><div class="wx" id="agw" style="justify-content:center"><button data-a="0">OFF</button><button data-a="1">ON</button></div></div><div class="sl" style="margin-top:14px">MUSIC</div><div class="wx" id="musw"><button data-u="0">OFF</button><button data-u="0.35">LOW</button><button data-u="0.7">MEDIUM</button><button data-u="1">HIGH</button></div>
+    <div class="sd" id="gfxd"></div><div class="sl" style="margin-top:14px">FPS COUNTER</div><div class="wx" id="fpsw"><button data-f="0">OFF</button><button data-f="1">ON</button></div><div class="tonly"><div class="sl" style="margin-top:14px">AUTO-ACCELERATE</div><div class="wx" id="agw" style="justify-content:center"><button data-a="0">OFF</button><button data-a="1">ON</button></div><div class="sl" style="margin-top:14px">STEERING</div><div class="wx" id="stw" style="justify-content:center"><button data-s="tilt">TILT</button><button data-s="touch">TOUCH</button></div><div id="tsensw"><div class="sl" style="margin-top:14px">TILT SENSITIVITY</div><div class="wx" id="tsw" style="justify-content:center"><button data-t="0">LOW</button><button data-t="1">MEDIUM</button><button data-t="2">HIGH</button></div></div></div><div class="sl" style="margin-top:14px">MUSIC</div><div class="wx" id="musw"><button data-u="0">OFF</button><button data-u="0.35">LOW</button><button data-u="0.7">MEDIUM</button><button data-u="1">HIGH</button></div>
     <div id="radio"><button id="prevSong" aria-label="Previous song">‹</button><div><span id="songNo"></span><b id="songName"></b></div><button id="nextSong" aria-label="Next song">›</button></div>
     <button class="btn alt" id="pback" style="margin:26px 0 0">BACK</button></div></div>
 <section id="photo" hidden aria-label="Photo Mode" role="dialog" aria-modal="true" tabindex="-1">
@@ -1270,7 +1276,7 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
 </section>
 
 <div id="fps"></div>
-<div id="touch"><div id="tsteer"><div id="ttrack"><svg><use href="#i-chevron"/></svg><svg><use href="#i-chevron"/></svg></div><div id="tknob"></div></div><div class="tb" data-k="gas" id="tgas"><svg><use href="#i-up"/></svg></div><div class="tb" data-k="brake" id="tbrk"><svg><use href="#i-up"/></svg></div><div class="tb" data-k="hand" id="tdrift">DRIFT</div><div class="tb" data-k="boost" id="tn2o">N₂O</div></div>
+<div id="touch"><div id="tsteer"><div id="ttrack"><svg><use href="#i-chevron"/></svg><svg><use href="#i-chevron"/></svg></div><div id="tknob"></div></div><div class="tb" data-k="gas" id="tgas"><svg><use href="#i-up"/></svg></div><div class="tb" data-k="brake" id="tbrk"><svg><use href="#i-up"/></svg></div><div class="tb" data-k="hand" id="tdrift">DRIFT</div><div class="tb" data-k="boost" id="tn2o">N₂O</div><div id="ttilt" aria-hidden="true"><i></i></div></div>
 <div id="ticons"><div data-a="pause"><svg><use href="#i-pause"/></svg></div><div data-a="cam"><svg><use href="#i-cam"/></svg></div><div data-a="photo" id="tiphoto" aria-label="Photo Mode" role="button"><svg><use href="#i-shutter"/></svg></div><div data-a="reset"><svg><use href="#i-reset"/></svg></div><div data-a="car" id="ticar"><svg><use href="#i-car"/></svg></div><div data-a="fs" id="tifs"><svg><use href="#i-full"/></svg></div></div>
 <div id="rot">↻ ROTATE YOUR PHONE<br><small style="font-size:12px;letter-spacing:2px;font-weight:700;font-style:normal;opacity:.8">LANDSCAPE PLAYS BEST</small></div>
 
@@ -6762,7 +6768,9 @@ P.bodyMesh.geometry=P.bodyMesh.geometry.clone();
 const AIS=[];for(let k=1;k<6;k++)AIS.push({...makeCar(COLORS[k],{stripe:[0,0x141414,0x141414,0xf4f4f4,0xff3a3a,null][k],model:k===2||k===4?'muscle':k===5?'wedge':'gt'}),name:NAMES[k],d:0,v:0,off:0,offV:0,offV0:0,top:0,latA:0,accel:0,react:0,bias:0,skill:1,passT:0,passOff:0,finishT:null,pos:new V3,h:0,y:0,vy:0,air:false,gp:0,pitch:0,roll:0,prevV:0,tx:0,tz:1,lx:1,lz:0,py:0});
 let state='menu',raceT=0,cdT=0,paused=false,camMode=0,camH=0,camY=0,isoK=0,NB=0,menuT=0,resShown=false;
 const keys={};
-const DAILY={on:false};   // Daily Run state; the rest of it lives in the Daily Run section
+const DAILY={on:false};
+// SGP_APP is set by the phone build (mobile/build.mjs): no multiplayer, no fullscreen button, native back button
+const APP=!!window.SGP_APP;if(APP)document.body.classList.add('app');   // Daily Run state; the rest of it lives in the Daily Run section
 function gridSlot(k){const row=k>>1;return{s:-(12+row*9),off:k%2?-3.2:3.2}}
 function placeAI(a){aiFrame(a);a.y=a.gp=a.py+.05;a.pos.y=a.y;a.vy=0;a.air=false;a.h=Math.atan2(a.tx,a.tz);syncCar(a,a.h,0,0)}
 function reset(){
@@ -6778,14 +6786,29 @@ function reset(){
 function respawn(s){const sa=sampleAt(s);P.pos.set(sa.p.x,sa.p.y+.05,sa.p.z);P.h=Math.atan2(sa.t.x,sa.t.z);P.vx=P.vz=P.vy=P.w=0;P.y=P.gp=P.pos.y;P.air=false;P.idx=-1;P.zone=0;camH=P.h;camY=P.y+3}
 
 function startRace(){initAudio();if(AC&&AC.state==='suspended')AC.resume();reset();$('menu').classList.add('hidden');$('res').classList.add('hidden');
-  ['tl','map','gauge'].forEach(i=>$(i).classList.remove('hidden'));state='countdown';cdT=0;showMsg('3','#ff5a4a');beep(440,.25)}
+  ['tl','map','gauge'].forEach(i=>$(i).classList.remove('hidden'));state='countdown';cdT=0;tiltCenter();showMsg('3','#ff5a4a');beep(440,.25)}
 function showMsg(t,c){$('msg').classList.toggle('brief',String(t).length>3);$('msg').innerHTML=`<span style="color:${c}">${t}</span>`}
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;toastT=1.8}
 $('go').onclick=startRace;$('again').onclick=()=>{if(NET.inGame)NET.exitGame();else startRace()};$('cruise').onclick=startCruise;
 let photo=null;
-let pauseUI=false;const setPause=v=>{pauseUI=v;
+let pauseUI=false;const setPause=v=>{pauseUI=v;if(!v)tiltCenter();
   if(v)$('pphoto').hidden=!photo?.available();
-  $('pause').classList.toggle('cr',v&&canSwapCar());paused=v&&!(typeof NET!=='undefined'&&NET.inGame);$('pause').classList.toggle('hidden',!v);if(!v)showSettings(false)};$('presume').onclick=()=>setPause(false);$('pmenu').onclick=()=>{if(NET.inGame)NET.exitGame();else goMenu()};
+  $('pause').classList.toggle('cr',v&&canSwapCar());paused=v&&!(typeof NET!=='undefined'&&NET.inGame);$('pause').classList.toggle('hidden',!v);if(!v)showSettings(false)};$('presume').onclick=()=>setPause(false);
+// switching apps, taking a call or locking the phone pauses the drive and silences the audio
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if((state==='race'||state==='countdown'||state==='cruise')&&!pauseUI&&!(typeof NET!=='undefined'&&NET.inGame))setPause(true);
+    for(const k in keys)keys[k]=false;if(typeof AC!=='undefined'&&AC&&AC.state==='running')AC.suspend().catch(()=>{})}
+  else if(typeof AC!=='undefined'&&AC&&AC.state==='suspended')AC.resume().catch(()=>{})});
+// Android back button (called by the app shell): close whatever is open, pause/resume a drive; false = nothing to close (leave the app)
+window.SGP_back=()=>{
+  const dlg=document.querySelector('dialog[open]');if(dlg){if(dlg.id==='garage')$('gCancel').click();else dlg.close();return true}
+  if(!$('photo').hidden){document.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape',bubbles:true}));return true}
+  if(!$('dres').classList.contains('hidden')){$('dclose').click();return true}
+  if(!$('sum').classList.contains('hidden')){$('sclose').click();return true}
+  if(state==='menu'){if(pauseUI){setPause(false);return true}return false}
+  if(!$('res').classList.contains('hidden')){goMenu();return true}
+  if(pauseUI){if($('pause').classList.contains('set'))showSettings(false);else setPause(false);return true}
+  setPause(true);return true};$('pmenu').onclick=()=>{if(NET.inGame)NET.exitGame();else goMenu()};
 function showSettings(v){$('pause').querySelector('h1').textContent=v?'SETTINGS':'PAUSED';$('pause').classList.toggle('set',v);$('ptag').textContent=v?'SETTINGS':TOUCHUI?'TAP RESUME TO CONTINUE':'PRESS P TO RESUME'}
 $('pseto').onclick=()=>showSettings(true);$('pback').onclick=()=>{if(state==='menu'){setPause(false);$('prefBtn').focus()}else showSettings(false)};
 document.querySelectorAll('#gfx button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.g!==GFX)applyGfx(b.dataset.g)});
@@ -6842,7 +6865,38 @@ if(TOUCHUI){document.body.classList.add('touchui');
   addEventListener('contextmenu',e=>e.preventDefault());
   document.querySelectorAll('#agw button').forEach(b=>{b.classList.toggle('on',(b.dataset.a==='1')===autoGas);b.onclick=e=>{e.stopPropagation();autoGas=b.dataset.a==='1';try{localStorage.setItem('sgp_agas',autoGas?'1':'0')}catch(_){}
     document.querySelectorAll('#agw button').forEach(x=>x.classList.toggle('on',x===b))}})}
-let tIG=null,tCar=null;function touchHUD(){const ig=state!=='menu';if(ig!==tIG){tIG=ig;document.body.classList.toggle('ingame',ig);if(!ig){for(const k of['gas','brake','hand','boost'])keys[k]=false;keys.sa=0}}
+// ---- tilt steering: turn the phone like a wheel. The angle is where gravity points within the screen plane, so it works
+// however far back the phone is tipped, in either landscape direction. It re-centres when a drive starts or resumes.
+var TILT=null;
+{const T=TILT={mode:'touch',sens:1,a:0,c:0,v:0,ok:false,seen:0,armed:0,asked:false,fail:false},SENS=[34,25,18];   // degrees to full lock: low / medium / high
+  try{T.mode=localStorage.getItem('sgp_steer')||(TOUCHUI?'tilt':'touch');T.sens=clamp(+(localStorage.getItem('sgp_tsens')??1)|0,0,2)}catch(_){}
+  const perm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
+  const scrA=()=>{const o=screen.orientation;return o&&typeof o.angle==='number'?o.angle:typeof window.orientation==='number'?window.orientation:0};
+  addEventListener('deviceorientation',e=>{if(e.beta==null||e.gamma==null)return;const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180,gx=Math.sin(g)*Math.cos(b),gy=-Math.sin(b);
+    if(gx*gx+gy*gy<.05)return;   // lying flat: there's no wheel angle to read
+    let a=Math.atan2(gx,-gy)*180/Math.PI+scrA();a=((a+540)%360+360)%360-180;T.a=a;T.ok=true;T.seen=performance.now()});
+  // iOS only hands out motion data after the player allows it, and only from a tap
+  const ask=()=>{if(!perm||T.asked||T.mode!=='tilt'||!TOUCHUI)return;T.asked=true;
+    DeviceOrientationEvent.requestPermission().then(r=>{if(r!=='granted')tiltFail('TILT NOT ALLOWED · USING TOUCH STEERING')}).catch(()=>{T.asked=false})};
+  addEventListener('touchend',ask,true);addEventListener('click',ask,true);
+  const sync=()=>{const on=TOUCHUI&&T.mode==='tilt'&&!T.fail;document.body.classList.toggle('tilt',on);
+    document.querySelectorAll('#stw button').forEach(b=>b.classList.toggle('on',b.dataset.s===T.mode));
+    document.querySelectorAll('#tsw button').forEach(b=>b.classList.toggle('on',+b.dataset.t===T.sens));$('tsensw').style.display=T.mode==='tilt'?'':'none'};
+  T.sync=sync;
+  document.querySelectorAll('#stw button').forEach(b=>b.onclick=e=>{e.stopPropagation();T.mode=b.dataset.s;T.fail=false;try{localStorage.setItem('sgp_steer',T.mode)}catch(_){}keys.sa=0;sync();if(T.mode==='tilt'){ask();tiltCenter()}});
+  document.querySelectorAll('#tsw button').forEach(b=>b.onclick=e=>{e.stopPropagation();T.sens=+b.dataset.t;try{localStorage.setItem('sgp_tsens',T.sens)}catch(_){}sync()});
+  sync()}
+function tiltFail(msg){const T=TILT;if(!T||T.fail)return;T.fail=true;keys.sa=0;T.sync();toast(msg)}
+function tiltCenter(){const T=TILT;if(!T)return;T.c=Math.abs(T.a)<30?T.a:0;T.v=0;T.armed=performance.now()}
+function tiltTick(dt){const T=TILT;if(!T||!TOUCHUI||T.mode!=='tilt'||T.fail)return;
+  if(state==='menu'||pauseUI)return;
+  // no sensor readings a couple of seconds into a drive: fall back to the on-screen wheel
+  if(performance.now()-Math.max(T.seen,T.armed)>2500)return tiltFail('NO TILT SENSOR · USING TOUCH STEERING');
+  const SENS=[34,25,18],m=SENS[T.sens],dz=1.5;let x=T.a-T.c;x=((x+540)%360+360)%360-180;
+  const ax=Math.abs(x),t=Math.min(1,Math.max(0,(ax-dz)/(m-dz))),want=Math.sign(x)*Math.pow(t,1.25);
+  T.v+=(want-T.v)*Math.min(1,dt*18);keys.sa=Math.abs(T.v)<.01?0:T.v;
+  const i=$('ttilt').firstChild;if(i)i.style.transform=`translateX(${(T.v*58).toFixed(1)}px)`}
+let tIG=null,tCar=null,tLast=performance.now();function touchHUD(){{const n=performance.now();tiltTick(Math.min(.1,(n-tLast)/1000));tLast=n}const ig=state!=='menu';if(ig!==tIG){tIG=ig;document.body.classList.toggle('ingame',ig);if(!ig){for(const k of['gas','brake','hand','boost'])keys[k]=false;keys.sa=0}}
   const c=canSwapCar();if(tIG)$('tiphoto').hidden=NET.inGame||resShown;if(c!==tCar){tCar=c;$('ticar').style.display=c?'':'none'}}
 
 // ================= ghost car =================
@@ -9180,7 +9234,7 @@ function buildCruiseWorld(){teardownCruise();
   CR.st={top:0,best:0,near:0,drifts:0,airs:0,races:0,esc:0,bust:0,cams:0,camTop:0,heat0:CR.heat};
   CR.copNext=(Math.floor(CR.heat/HEAT_STEP)+1)*HEAT_STEP;Object.assign(CR,{t:0,tf:0,spawnT:1,vil:false,loc:'',ww:0,fw:0,cw:0,jw:0,mw:0,zone:0,onPad:false,rep:false,next:'',evTxt:'',race:null,canRace:false,nextEv:P.cs+250});TRAIN.cd=4+Math.random()*6}
 function startCruise(){initAudio();if(AC&&AC.state==='suspended')AC.resume();$('menu').classList.add('hidden');$('res').classList.add('hidden');$('sum').classList.add('hidden');toast('GENERATING WORLD…');
-  setTimeout(()=>{setMode('cruise');buildCruiseWorld();state='cruise';
+  setTimeout(()=>{setMode('cruise');buildCruiseWorld();state='cruise';tiltCenter();
     if(AC&&!MUS.manual&&!W.neon&&weather!=='rain'&&weather!=='night'){
       const z=zoneU(P.pos.x,P.pos.z);
       if(zk(z,'c')>.5)cueTrack(5,false);else if(zk(z,'m')>.5)cueTrack(6,false)
@@ -9237,7 +9291,7 @@ function dailyShareText(r,s){const L=['Sunset GP · Daily #'+s.day+' 🌅','🏁
   '🚓 '+r.esc+' escaped'+(r.bust?' · '+r.bust+' busted':'')+' · ⚡ '+r.top+' km/h'];
   if(r.off>=50)L.push('🌲 '+fmtN(r.off)+' m off-road');
   L.push([...r.sq].map(c=>dEm[c]).join(''));if(s.streak>1)L.push('🔥 '+s.streak+'-day streak');
-  if(/^https?:/.test(location.protocol))L.push(location.origin+location.pathname);return L.join('\n')}
+  if(APP){if(window.SGP_SHARE_URL)L.push(window.SGP_SHARE_URL)}else if(/^https?:/.test(location.protocol))L.push(location.origin+location.pathname);return L.join('\n')}
 function showDaily(r,s,first){const tile=(v,l)=>`<div class="st"><b>${v}</b><span>${l}</span></div>`;
   $('dkind').textContent='DAILY RUN #'+s.day+(first?' · OFFICIAL':' · PRACTICE');
   $('dscore').textContent=fmtN(r.score);
@@ -9427,7 +9481,7 @@ cfgBtn('lbMode',v=>NET.cfg.mode=v);cfgBtn('lbWx',v=>NET.cfg.wx=v);cfgBtn('lbAi',
 cfgBtn('lbMap',v=>{if(v===MAPK)return;toAll({t:'reload'});NET.cfg.map=v;saveSess();try{localStorage.setItem('sgp_map',v)}catch(_){}lbSt('Switching track…');NET.left=true;
   setTimeout(()=>{try{NET.peer&&NET.peer.destroy()}catch(_){}location.reload()},250)});
 // resume a lobby after a reload (track change), or join from an invite link
-{let ss=null;try{ss=JSON.parse(sessionStorage.getItem('sgp_mp')||'null')}catch(_){}const hj=location.hash.match(/^#join=([A-Za-z0-9]{6})$/);
+if(!APP){let ss=null;try{ss=JSON.parse(sessionStorage.getItem('sgp_mp')||'null')}catch(_){}const hj=location.hash.match(/^#join=([A-Za-z0-9]{6})$/);
  if(ss&&ss.code){if(ss.name)$('lbName').value=cleanName(ss.name);if(ss.veh&&VEH[ss.veh]&&ss.veh!==VK)setVehicle(ss.veh);if(ss.cfg)Object.assign(NET.cfg,ss.cfg,{map:MAPK});openLobby();if(ss.host)hostCreate(ss.code,true);else clientJoin(ss.code,true)}
  else if(hj){history.replaceState(null,'',location.pathname+location.search);openLobby();$('lbCode').value=hj[1].toUpperCase();lbSt('You were invited! Pick a name and press JOIN.')}}
 
