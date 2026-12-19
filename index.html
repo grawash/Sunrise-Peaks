@@ -93,9 +93,6 @@ body.app #mpb,body.app #fullBtn,body.app #tifs{display:none!important}
 #sgrid .st span{font-size:11px;font-weight:700;letter-spacing:3px;opacity:.75}
 @media (max-width:700px){#sgrid{grid-template-columns:repeat(2,1fr)}}
 #crace{top:18px;left:0;right:0;text-align:center}#crace .val{font-size:46px}
-#cprompt{left:0;right:0;top:31%;text-align:center;font-size:22px;font-weight:900;font-style:italic;letter-spacing:2px;color:#ffb347}
-#cprompt small{display:block;font-size:13px;letter-spacing:3px;color:#fff;opacity:.8;font-style:normal}
-#tint{position:fixed;left:50%;bottom:210px;transform:translateX(-50%);display:none;z-index:5;padding:16px 34px;border-radius:40px;background:rgba(255,120,30,.85);border:2px solid #ffd27a;font-weight:900;font-style:italic;font-size:20px;letter-spacing:2px}
 #res table{margin:8px auto 28px;border-collapse:collapse;font-size:17px;min-width:min(420px,90vw)}
 #res td{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
 #res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
@@ -447,13 +444,11 @@ body.advhud #combo{top:104px}body.advhud #crace{top:96px}body.advhud #toast{top:
 #msg span{color:#fff6e2!important;padding:0 .13em;text-shadow:0 4px 0 #ff9130,0 9px 0 #fa492b,0 11px 3px #31172e;animation:race-pop .94s cubic-bezier(.22,.72,.29,1) forwards}
 #msg.brief{font-size:min(15vh,19vw)}
 @keyframes race-pop{0%{transform:scale(1.5) translateY(-10%);opacity:0}17%,78%{transform:none;opacity:1}100%{transform:scale(.94);opacity:0}}
-#toast,#cprompt{left:50%;right:auto;top:21%;transform:translateX(-50%);max-width:68vw;width:max-content;isolation:isolate;padding:9px 26px;color:#fff9e9;font:italic 800 clamp(19px,2.65vh,34px)/1.15 var(--sport);letter-spacing:.04em}
-#toast:before,#cprompt:before{position:absolute;inset:0;content:'';background:#0e172fdf;z-index:-1;border-left:4px solid var(--gold);transform:skew(-11deg);border-radius:4px}
-#cprompt{top:34%;color:var(--gold)}#cprompt small{font:800 12px/1.35 var(--text);letter-spacing:.1em;margin-top:3px}
+#toast{left:50%;right:auto;top:21%;transform:translateX(-50%);max-width:68vw;width:max-content;isolation:isolate;padding:9px 26px;color:#fff9e9;font:italic 800 clamp(19px,2.65vh,34px)/1.15 var(--sport);letter-spacing:.04em}
+#toast:before{position:absolute;inset:0;content:'';background:#0e172fdf;z-index:-1;border-left:4px solid var(--gold);transform:skew(-11deg);border-radius:4px}
 #combo{top:6%;font-family:var(--sport)}#combo .cm{color:var(--gold);font-size:58px;line-height:1;text-shadow:0 3px 0 #301b37,0 5px 16px #11172e}
 #combo .cp{font:italic 800 25px/1.2 var(--sport);letter-spacing:.01em}#combo .cl{font:italic 800 20px/1 var(--sport);letter-spacing:.05em}
 #combo .cb i{background:var(--speed)}
-#tint{background:var(--speed);color:var(--ink);font:italic 800 20px/1 var(--sport);border:none;border-radius:5px;transform:translateX(-50%) skew(-9deg)}
 #fps{font:800 11px/1.15 var(--text);padding:6px 10px;letter-spacing:.1em;border-radius:4px;background:#080f25da}
 @media(max-height:760px){
  body:not(.touchui) #gauge{transform:scale(.83)}#tl,#ch{transform:scale(.86)}
@@ -862,7 +857,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 body.photographing{background:#050815}
 body.photographing .hud{visibility:hidden!important}
 body.photographing #msg span{animation-play-state:paused!important}
-body.photographing .ov,body.photographing :is(#touch,#ticons,#tint,#fps,#rot){display:none!important}
+body.photographing .ov,body.photographing :is(#touch,#ticons,#fps,#rot){display:none!important}
 body.photographing .photoCanvas,#phFinder{
  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
  width:var(--shot-width)!important;height:var(--shot-height)!important;pointer-events:none
@@ -1095,7 +1090,7 @@ body.photographing .photoCanvas,#phFinder{
 #sgoal{width:min(92vw,560px);margin:0 auto 18px;font:800 15px/1.2 var(--text);color:#e6ebfa}#sgoal:empty{display:none}#sgoal div{display:flex;justify-content:space-between;gap:14px;margin-bottom:7px}#sgoal b{color:var(--gold)}#sgoal .ok b{color:#5fe3a4}
 #sgoal i{display:block;height:8px;background:#ffffff26;transform:skew(-18deg)}#sgoal i u{display:block;height:100%;background:linear-gradient(90deg,#ff8a2f,#ffce58)}#sgoal .ok+i u{background:#27d17c}
 body:is(.ingarage,:has(:is(#sum,#res,#dres,#zend):not(.hidden))) #rot{display:none!important}
-body.ingarage :is(.hud,#touch,#ticons,#tint,#fps,#combo,#toast,#msg){visibility:hidden!important}
+body.ingarage :is(.hud,#touch,#ticons,#fps,#combo,#toast,#msg){visibility:hidden!important}
 .gNote a{color:inherit}
 #gStatus{margin-bottom:12px}#gStatus.pending{color:var(--gold)}
 .gActions{display:grid;grid-template-columns:1fr 1.8fr;gap:10px}
@@ -1167,7 +1162,7 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
 </div>
 <div id="ch" class="hud hidden"><div class="lbl"><span id="chl">ADVENTURE</span><span id="ccash"></span></div><div class="val" id="odo">0.0<small> KM</small></div><div class="sub" id="ctime">0:00</div><div class="sub" id="cloc" style="color:#ffd27a;letter-spacing:3px;margin-top:4px"></div><div id="fuelw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 3h10v18H4zm2.2 2.2v5h5.6v-5zM15 6l1.4-1.4L20 8v10a2.5 2.5 0 0 1-5 0v-4h1.8v4a.8.8 0 0 0 1.6 0v-7L17 9.5V8z"/></svg><i><u id="fbar"></u></i><b id="fkm"></b></div><div class="sub" id="ccondition" style="color:#ffb586"></div><div class="sub" id="cnext" style="color:#5dff9a;letter-spacing:2px"></div><div id="ccam" style="color:#ffd23a;letter-spacing:2px"></div><div class="sub" id="cev" style="color:#ffb347;letter-spacing:2px"></div><div class="sub" id="cheat" style="color:#ff7a3a;letter-spacing:2px;margin-top:4px"></div><div class="sub" id="cwant" style="letter-spacing:2px;margin-top:4px;font-weight:800"></div></div>
 <div id="crace" class="hud hidden"><div class="val" id="crpos">1ST</div><div class="sub" id="crinfo"></div></div>
-<div id="cprompt" class="hud hidden"></div><div id="tint">RACE!</div>
+
 <div id="gauge" class="hud hidden"><canvas id="gc" width="460" height="460"></canvas><div id="boostTag"><svg><use href="#i-bolt"/></svg>NITRO</div><div id="spdw"><div id="spd">0</div><div class="lbl">KM/H</div></div><div id="gear">N</div><div id="tnb"><i></i></div></div>
 <div id="msg" class="hud"></div>
 <div id="toast" class="hud"></div>
@@ -1277,7 +1272,7 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
      <div><span><kbd>Left stick</kbd></span>Steer</div><div><span><kbd>RT / R2</kbd></span>Accelerate</div>
      <div><span><kbd>LT / L2</kbd></span>Brake / reverse</div><div><span><kbd>A / ×</kbd></span>Drift</div>
      <div><span><kbd>B / ○</kbd></span>Nitro</div><div><span><kbd>Y / △</kbd></span>Camera</div>
-     <div><span><kbd>X / □</kbd></span>Challenge racer</div><div><span><kbd>↓</kbd></span>Reset vehicle</div>
+     <div><span><kbd>↓</kbd></span>Reset vehicle</div>
      <div><span><kbd>←</kbd><kbd>→</kbd></span>Change car in Adventure</div><div><span><kbd>↑</kbd></span>Photo Mode</div>
      <div><span><kbd>LB / L1</kbd></span>Ghost car</div><div><span><kbd>RB / R1</kbd></span>Next song</div>
      <div><span><kbd>View / Create</kbd></span>Mute</div><div><span><kbd>Menu / Options</kbd></span>Pause / resume</div>
@@ -1294,7 +1289,7 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
     <div><span><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span>Steer</div><div><span><kbd>Space</kbd></span>Drift</div>
     <div><span><kbd>Shift</kbd></span>Nitro</div><div><span><kbd>C</kbd></span>Camera</div>
     <div><span><kbd>R</kbd></span>Reset vehicle</div><div><span><kbd>G</kbd></span>Ghost car</div>
-    <div><span><kbd>V</kbd></span>Change car in Adventure</div><div><span><kbd>E</kbd></span>Challenge street racer</div>
+    <div><span><kbd>V</kbd></span>Change car in Adventure</div>
     <div><span><kbd>M</kbd></span>Mute</div><div><span><kbd>N</kbd></span>Next song</div>
     <div><span><kbd>F</kbd></span>Photo Mode in solo play</div>
     <div><span><kbd>P</kbd><kbd>Esc</kbd></span>Pause / resume</div>
@@ -1305,6 +1300,7 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
    <p><strong>Quick Race</strong> Look for two hidden roads through gaps in the guardrail. The pit lane repairs your car.</p>
    <p><strong>Adventure</strong> Six zones, each with 8 fuel stations. Reach the next one before the tank runs dry: driving past it fills your tank and nitro and repairs the car, for free. Every new station pays once and becomes a checkpoint. After the last one, race the boss. The top 3 opens the next zone, and beating the boss wins you their car.</p>
    <p><strong>Money</strong> Drifts, near misses, big air, speed traps, street races, police escapes and Quick Race finishes all pay. Spend it on cars and upgrades in the Garage.</p>
+   <p><strong>Street races</strong> Drive up to a parked racer and the race starts by itself. Every win makes the next racer one level harder and worth more. Each car has its own level.</p>
    <p><strong>Nitro</strong> Drift or jump to refill the blue meter.</p>
   </div>
   <p id="setNote"></p>
@@ -7045,13 +7041,13 @@ document.querySelectorAll('#pvehs button').forEach(b=>{b.classList.toggle('on',b
 document.querySelectorAll('#maps button').forEach(b=>{b.classList.toggle('on',b.dataset.m===MAPK);b.onclick=e=>{e.stopPropagation();if(b.dataset.m===MAPK)return;
   try{localStorage.setItem('sgp_map',b.dataset.m)}catch(_){}b.textContent='LOADING…';setTimeout(()=>location.reload(),30)}});
 document.getElementById('golaps').textContent=MAP.name+' · '+LAPS+' LAPS';
-$('tomenu').onclick=()=>{if(NET.inGame)NET.exitGame();else goMenu()};$('tint').onpointerdown=e=>{e.preventDefault();evInteract()};
+$('tomenu').onclick=()=>{if(NET.inGame)NET.exitGame();else goMenu()};
 const ORD=['st','nd','rd','th','th','th'];
 
 // ================= input =================
 function driveAction(code,shift=false){
   if(code==='KeyC'){camMode=(camMode+1)%4;if(state!=='menu')toast(['CHASE CAM','FAR CAM','COCKPIT CAM','ISOMETRIC CAM'][camMode])}if(code==='KeyG'){ghostOn=!ghostOn;if(state!=='menu')toast(ghostOn?'GHOST ON':'GHOST OFF')}if(code==='KeyM'){muted=!muted;volState()}if(code==='KeyN')nextTrack();
-  if(code==='KeyR'&&state==='race'&&!P.auto)respawn(P.zone===1&&P.lastSC?P.lastSC.sA-10:P.s);if(code==='KeyR'&&state==='cruise'&&!paused)cruiseRespawn();if(code==='KeyE'&&state==='cruise'&&!paused)evInteract();if(code==='KeyV'&&!paused&&canSwapCar()){const o=VORDER.filter(owned);if(o.length<2)toast('BUY MORE CARS IN THE GARAGE');else swapCar(o[(o.indexOf(VK)+(shift?o.length-1:1))%o.length])}
+  if(code==='KeyR'&&state==='race'&&!P.auto)respawn(P.zone===1&&P.lastSC?P.lastSC.sA-10:P.s);if(code==='KeyR'&&state==='cruise'&&!paused)cruiseRespawn();if(code==='KeyV'&&!paused&&canSwapCar()){const o=VORDER.filter(owned);if(o.length<2)toast('BUY MORE CARS IN THE GARAGE');else swapCar(o[(o.indexOf(VK)+(shift?o.length-1:1))%o.length])}
 }
 const KM={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'hand',ShiftLeft:'boost',ShiftRight:'boost'};
 addEventListener('keydown',e=>{
@@ -9141,30 +9137,35 @@ let EV=null;CR.heat=+(localStorage.getItem('sgp_heat')||0);CR.race=null;CR.nextE
 const heatLvl=()=>Math.min(6,Math.floor(CR.heat/300));
 function genTo(i){let g=0;while(nM<i&&g++<40000){genStep();while(stScan<nM-66)scanSt()}}
 function evClear(){EV=null;GATE.visible=false;for(const c of PACK)c.car.visible=false;if(CR.race){CR.race=null}RIV.car.visible=false;evBeam.visible=evRing.visible=evTag.visible=false;FIN.visible=false;
-  $('crace').classList.add('hidden');$('cprompt').classList.add('hidden');$('tint').style.display='none'}
+  $('crace').classList.add('hidden')}
+// Street racers have a level for each of your cars: 1 to begin with, one more for every win. It's per car because rivals are
+// matched to the car's class, so a new car would otherwise meet rivals it can't beat. The pace keeps rising but levels off at
+// what a fully upgraded car can still beat.
+const STREET=(()=>{try{return JSON.parse(localStorage.getItem('sgp_street'))||{}}catch(_){return{}}})();
+const streetLv=()=>Math.max(0,STREET[VK]|0),streetPace=lv=>1.12-.18*Math.exp(-lv/5);
+function evTagDraw(){EV.vk=VK;EV.lv=streetLv();evTag.material.map?.dispose();
+  evTag.material.map=canvasTex(512,148,(g,w,h)=>{g.fillStyle='rgba(12,8,16,.78)';g.fillRect(0,0,w,h);g.fillStyle='#ff7a1a';g.fillRect(0,0,w,8);g.textAlign='center';
+    g.font='900 italic 58px Segoe UI,Arial,sans-serif';g.fillStyle='#ffd27a';g.fillText('STREET RACE',w/2,70);g.font='700 34px Segoe UI,Arial,sans-serif';g.fillStyle='#fff';g.fillText(EV.name+'  ·  LV '+(EV.lv+1),w/2,122)});
+  evTag.material.needsUpdate=true}
 // find a flat shoulder some way ahead and park a racer there with a beacon
-function evSpawn(){const a=Math.round((P.cs+950)/DS);genTo(a+500);
-  for(let i=a;i<a+400&&i<nM-60;i+=3){let ok=true;for(let j=i-20;j<=i+40&&ok;j++){const q=RS[j-RB];if(!q||q.tun||q.br||q.stn||q.cliff>.01)ok=false}if(!ok||cityAt(i*DS))continue;
+function evSpawn(){const a=Math.round((P.cs+950)/DS),end=ADV.on&&ADV.zone<TOUR?ADV_END-Math.round(2700/DS):1e9;genTo(a+500);   // a race fits in before the zone's last station
+  for(let i=a;i<a+400&&i<nM-90&&i<end;i+=3){let ok=true;for(let j=i-20;j<=i+70&&ok;j++){const q=RS[j-RB];if(!q||q.tun||q.br||q.stn||q.cliff>.01)ok=false}if(!ok||cityAt(i*DS))continue;
     const s=RS[i-RB],o=-(HW+5.5),x=s.p.x+s.lx*o,z=s.p.z+s.lz*o,gq=groundC(x,z,i-20,i+20);if(Math.abs(gq.h-s.y)>1.2)continue;
-    const lv=heatLvl(),name=RNAMES[Math.random()*RNAMES.length|0];RIV.bodyMesh.material.color.setHex(RCOLS[Math.random()*RCOLS.length|0]);
-    EV={i,lv,name,x,z,y:gq.h+.05,h:s.h+.18};Object.assign(RIV,{s:i*DS,off:o,offV:0,v:0,lane:o,pitch:0,gr:0,bp:0});RIV.pos.set(x,EV.y,z);RIV.car.visible=true;syncCar(RIV,EV.h,0,0);
+    const name=RNAMES[Math.random()*RNAMES.length|0];RIV.bodyMesh.material.color.setHex(RCOLS[Math.random()*RCOLS.length|0]);
+    EV={i,name,x,z,y:gq.h+.05,h:s.h+.18};Object.assign(RIV,{s:i*DS,off:o,offV:0,v:0,lane:o,pitch:0,gr:0,bp:0});RIV.pos.set(x,EV.y,z);RIV.car.visible=true;syncCar(RIV,EV.h,0,0);
     evBeam.position.set(x,EV.y,z);evRing.position.set(x,EV.y+.15,z);evBeam.visible=evRing.visible=true;
-    if(evTag.material.map)evTag.material.map.dispose();
-    evTag.material.map=canvasTex(512,148,(g,w,h)=>{g.fillStyle='rgba(12,8,16,.78)';g.fillRect(0,0,w,h);g.fillStyle='#ff7a1a';g.fillRect(0,0,w,8);g.textAlign='center';
-      g.font='900 italic 58px Segoe UI,Arial,sans-serif';g.fillStyle='#ffd27a';g.fillText('STREET RACE',w/2,70);g.font='700 34px Segoe UI,Arial,sans-serif';g.fillStyle='#fff';g.fillText(name+'  ·  LV '+(lv+1),w/2,122)});
-    evTag.material.needsUpdate=true;evTag.position.set(x,EV.y+4.6,z);evTag.visible=true;return true}
+    evTagDraw();evTag.position.set(x,EV.y+4.6,z);evTag.visible=true;return true}
   return false}
-function evInteract(){if(!EV||CR.race||!CR.canRace)return;if(CHASE){toast('LOSE THE COPS FIRST');return}
-  const i0=EV.i+14;genTo(i0+1600);
-  let fi=i0+Math.round((1500+Math.random()*700+EV.lv*150)/DS);for(let g=0;g<400;g++){let ok=true;for(let j=fi-14;j<=fi+14&&ok;j++){const q=RS[j-RB];if(!q||q.tun)ok=false}if(ok)break;fi++}genTo(fi+100);
-  for(const t of TRAF)if(t.active&&Math.abs(t.s-i0*DS)<380){t.active=false;t.car.visible=false}
-  placeOnRoad(i0,-3.5);P.ci=i0;Object.assign(RIV,{s:i0*DS,off:3.5,lane:3.5,offV:0,v:0});
-  const f=RS[fi-RB];FIN.position.set(f.p.x,f.y,f.p.z);FIN.rotation.y=f.h;FIN.visible=true;
-  evBeam.visible=evRing.visible=evTag.visible=false;$('cprompt').classList.add('hidden');$('tint').style.display='none';
-  CR.race={ph:'count',cd:0,t:0,fs:fi*DS,s0:i0*DS,rv:RIV,lv:EV.lv,name:EV.name,done:0,win:false};EV=null;showMsg('3','#ff5a4a');beep(440,.25)}
+// The race starts by itself as you close in: the racer pulls out along the shoulder and matches your speed, and it's on once
+// you're side by side.
+function evStart(){const i0=EV.i;genTo(i0+1600);
+  let fi=i0+Math.round((1600+Math.random()*700+Math.min(EV.lv,6)*70)/DS);for(let g=0;g<400;g++){let ok=true;for(let j=fi-14;j<=fi+14&&ok;j++){const q=RS[j-RB];if(!q||q.tun)ok=false}if(ok)break;fi++}genTo(fi+100);
+  const f=RS[fi-RB];FIN.position.set(f.p.x,f.y,f.p.z);FIN.rotation.y=f.h;FIN.visible=true;evBeam.visible=evRing.visible=evTag.visible=false;
+  CR.race={ph:'go',cd:0,t:0,fs:fi*DS,s0:i0*DS,rv:RIV,lv:EV.lv,vk:VK,name:EV.name,done:0,win:false,roll:true,dy:EV.y-RS[i0-RB].y-.05,o0:-RIV.off-HW};
+  toast(EV.name+' · LV '+(EV.lv+1)+' · FIRST TO THE FINISH');EV=null;showMsg('RACE!','#71ffcb');beep(880,.5)}
 // rival driver: curvature-aware speed, picks the clearer lane around traffic and the player
-function rivalAI(R,dt,race){const lv=race.lv,ri=clamp(Math.floor(R.s/DS),RB,nM-3);
-  let vmax=race.ph==='go'?P.spec.T0*(1.03+lv*.035):24;if(race.ph==='go'){const gap=R.s-P.cs;vmax*=gap>140?.9:gap<-120?1.12:gap<-40?1.05:1;
+function rivalAI(R,dt,race){const lv=Math.min(race.lv,5),ri=clamp(Math.floor(R.s/DS),RB,nM-3);
+  let vmax=race.ph==='go'?P.spec.T0*streetPace(race.lv):24;if(race.ph==='go'){const gap=R.s-P.cs;vmax*=gap>140?.9:gap<-120?1.12:gap<-40?1.05:1;
     if(race.boss)vmax=R.T*(gap>220?.95:gap>90?.98:gap<-200?1.05:gap<-70?1.02:1)}
   const aLat=race.boss?R.g:(19+lv*1.5)*P.spec.g0/37,aBr=13;let vt=vmax;
   for(let j=2;j<70&&ri+j+2<nM-1;j+=2){const a=RS[ri+j-1-RB],b=RS[ri+j+2-RB];let dh=b.h-a.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));
@@ -9178,9 +9179,12 @@ function rivalAI(R,dt,race){const lv=race.lv,ri=clamp(Math.floor(R.s/DS),RB,nM-3
     if(race.boss)for(const o of PACK){if(o===R||Math.abs(o.off-L)>2.6)continue;const d=o.s-R.s;if(Math.abs(d)<7)c+=90;else if(d>0&&d<34&&o.v<R.v+1){c+=140-d;ov=Math.min(ov,o.v+(d-8)*.6)}}
     if(c<bc){bc=c;best=L;obsV=ov}}
   R.lane=best;if(bc>=100)vt=Math.min(vt,Math.max(0,obsV));
+  // rolling start: keep to the edge of the road until you are alongside, and don't cut across you
+  if(race.roll){const g=R.s-P.cs;if(g<5||race.t>6||R.s>race.s0+140)race.roll=false;else vt=Math.min(vt,Math.max(9,P.vRoad-clamp(g-4,0,24)*.45))}
+  if(race.dy!==undefined&&R.off<-HW+1&&(race.roll||Math.abs(R.s-P.cs)<10)&&R.s<race.s0+170)R.lane=-HW-1.2;
   const acc=(race.boss?R.A:17+lv*.8)*Math.max(.12,1-R.v/(vmax*1.05));R.v=vt>R.v?Math.min(vt,R.v+acc*dt):Math.max(vt,R.v-aBr*1.2*dt);
   R.s+=R.v*dt;R.offV=damp(R.offV,clamp((R.lane-R.off)*1.4,-4.5,4.5),3,dt);R.off+=R.offV*dt;
-  const c=rAt(R.s);R.tx=c.tx;R.tz=c.tz;R.lx=c.lx;R.lz=c.lz;R.pos.set(c.x+c.lx*R.off,c.y+.05,c.z+c.lz*R.off);R.y=R.pos.y;
+  const c=rAt(R.s);R.tx=c.tx;R.tz=c.tz;R.lx=c.lx;R.lz=c.lz;R.pos.set(c.x+c.lx*R.off,c.y+.05+(race.dy?race.dy*clamp((-R.off-HW)/race.o0,0,1):0),c.z+c.lz*R.off);R.y=R.pos.y;
   R.h=c.h+Math.atan2(R.offV,Math.max(R.v,5));R.pitch=damp(R.pitch,-Math.atan(c.g),8,dt);syncCar(R,R.h,R.pitch,clamp(-R.offV*.02,-.05,.05));
   R.tailM.color.setRGB(vt<R.v-1?10:2,vt<R.v-1?.35:.08,vt<R.v-1?.25:.05);for(const w of R.wheels)w.spin.rotation.x+=R.v*dt/.37;
   if(R.flames)R.flames.forEach(f=>f.visible=false)}
@@ -9321,8 +9325,10 @@ $('sfuel').onclick=()=>{const b=$('sfuel');if(!ADV.out||b.disabled)return;b.disa
   window.SGP_reward(ok=>{b.disabled=false;if(!ADV.out)return;if(ok)refuelled();else b.textContent='WATCH AD · TRY AGAIN'})};
 $('sagain').onclick=()=>{$('sum').classList.add('hidden');startCruise()};$('sclose').onclick=()=>{if(ADV.out){goMenu(true);return}$('sum').classList.add('hidden');$('menu').classList.remove('hidden')};
 function endRace(win,why){const r=CR.race;r.ph='done';r.done=0;r.win=win;$('crace').classList.add('hidden');
-  if(win){if(CR.st)CR.st.races++;if(DAILY.on)dailyAdd(2500);const lead=Math.max(0,P.cs-r.rv.s),gain=100+60*r.lv+Math.min(120,Math.round(lead/2));CR.heat+=gain;localStorage.setItem('sgp_heat',CR.heat);
-    showMsg('WIN!','#5dff9a');beep(660,.2);setTimeout(()=>beep(990,.4),180);const pay=earn(500+250*r.lv);toast('BEAT '+r.name+(pay?' · +'+$$(pay):' · +'+gain+' HEAT'))}
+  if(win){if(CR.st)CR.st.races++;if(DAILY.on)dailyAdd(2500);const lead=Math.max(0,P.cs-r.rv.s),gain=100+60*Math.min(r.lv,6)+Math.min(120,Math.round(lead/2));CR.heat+=gain;localStorage.setItem('sgp_heat',CR.heat);
+    showMsg('WIN!','#5dff9a');beep(660,.2);setTimeout(()=>beep(990,.4),180);const pay=earn(Math.min(3000,500+250*r.lv));
+    STREET[r.vk]=Math.max(STREET[r.vk]|0,r.lv+1);try{localStorage.setItem('sgp_street',JSON.stringify(STREET))}catch(_){}
+    toast('BEAT '+r.name+(pay?' · +'+$$(pay):' · +'+gain+' HEAT')+' · NEXT RACER LV '+(r.lv+2))}
   else{showMsg('LOST','#ff5a4a');beep(220,.5);toast(why||r.name+' WINS')}}
 // ================= boss race: from a zone's last station, six cars, first over the line =================
 const ORDS=['','1ST','2ND','3RD','4TH','5TH','6TH'],stockStripe=k=>['wedge','sedan','bike'].includes(k)?0:1;
@@ -9379,22 +9385,20 @@ $('zeMap').onclick=()=>{endHide();$('menu').classList.remove('hidden');openMap(E
 $('zeGar').onclick=()=>{endHide();const {z,r}=END;garage.open(r.car?ROADS[z].boss.car:VK,()=>zoneEnd(z,r),3,()=>startBoss(z),ROADS[z].boss.name)};
 function updateEvents(dt){if(BR.on){bossStep(dt);return}const R=CR.race;
   if(R){R.cd+=dt;
-    if(R.ph==='count'){const n=Math.floor(R.cd);if(n!==Math.floor(R.cd-dt)){if(n<3){showMsg(3-n,n===2?'#ffd27a':'#ff5a4a');beep(440,.25)}else{showMsg('GO!','#71ffcb');beep(880,.5);R.ph='go';R.t=0}}
-      RIV.pos.set(0,0,0);rivalAI(RIV,0,R);$('crace').classList.remove('hidden')}
-    else if(R.ph==='go'){R.t+=dt;if(R.cd>4.2&&R.cd-dt<=4.2)$('msg').innerHTML='';rivalAI(RIV,dt,R);if(Math.abs(RIV.s-P.cs)<14)collide(P,RIV);
+    if(R.ph==='go'){R.t+=dt;$('crace').classList.remove('hidden');if(R.cd>1.4&&R.cd-dt<=1.4)$('msg').innerHTML='';rivalAI(RIV,dt,R);if(Math.abs(RIV.s-P.cs)<14)collide(P,RIV);
       if(P.cs>=R.fs)endRace(true);else if(RIV.s>=R.fs)endRace(false);else if(RIV.s-P.cs>750)endRace(false,'LEFT BEHIND');else if(Math.abs(P.off)>260)endRace(false,'RACE ABANDONED')}
     else{R.done+=dt;rivalAI(RIV,dt,R);if(Math.abs(RIV.s-P.cs)<14)collide(P,RIV);if(R.done>2.5&&R.done-dt<=2.5)$('msg').innerHTML='';
       if(Math.abs(RIV.s-P.cs)>650||R.done>40){RIV.car.visible=false;FIN.visible=false;CR.race=null;CR.nextEv=P.cs+1800+Math.random()*1800}}
     return}
-  if(!EV){if(P.cs>CR.nextEv&&state==='cruise'){if(!evSpawn())CR.nextEv=P.cs+400}CR.canRace=false;return}
-  // parked racer waiting: hazard blink, beacon pulse, proximity prompt
+  if(!EV){if(P.cs>CR.nextEv&&state==='cruise'){if(!evSpawn())CR.nextEv=P.cs+400}return}
+  // parked racer waiting: hazard blink, beacon pulse
+  if(EV.vk!==VK)evTagDraw();
   const t=U.time.value,bl=(t%1)<.5;RIV.tailM.color.setRGB(bl?9:.6,bl?3:.1,bl?.3:.02);evBeam.material.opacity=.22+.12*Math.sin(t*3);evRing.scale.setScalar(1+.08*Math.sin(t*4));
-  const d=Math.hypot(P.pos.x-EV.x,P.pos.z-EV.z),sp=Math.hypot(P.vx,P.vz),near=d<18&&Math.abs(P.y-EV.y)<3;CR.canRace=near&&sp<16;
-  if(near&&CR.race===null){const touch=TOUCHUI;$('cprompt').innerHTML=CR.canRace?(pad.using?'X / □ TO RACE':touch?'TAP RACE!':'PRESS E TO RACE')+'<small>'+EV.name+' · LV '+(EV.lv+1)+' · WIN TO EARN HEAT</small>':'SLOW DOWN TO CHALLENGE<small>'+EV.name+'</small>';
-    $('cprompt').classList.remove('hidden');$('tint').style.display=CR.canRace&&touch?'block':'none'}
-  else{$('cprompt').classList.add('hidden');$('tint').style.display='none'}
+  const gap=EV.i*DS-P.cs,v=P.vRoad||0;
+  if(state==='cruise'&&!P.tunZ&&Math.abs(P.off)<HW+9&&v>-1&&gap>-8&&gap<clamp(v*2.2,24,170)){if(!CHASE){evStart();return}
+    if(!EV.no){EV.no=true;toast('LOSE THE COPS FIRST')}}
   if(Math.hypot(RIV.pos.x-P.pos.x,RIV.pos.z-P.pos.z)<6){collide(P,RIV);syncCar(RIV,EV.h,0,0)}
-  if(P.cs>EV.i*DS+250||P.cs<EV.i*DS-1600){RIV.car.visible=false;evBeam.visible=evRing.visible=evTag.visible=false;EV=null;CR.canRace=false;$('cprompt').classList.add('hidden');$('tint').style.display='none';CR.nextEv=P.cs+1200+Math.random()*1500}}
+  if(P.cs>EV.i*DS+250||P.cs<EV.i*DS-1600){RIV.car.visible=false;evBeam.visible=evRing.visible=evTag.visible=false;EV=null;CR.nextEv=P.cs+1200+Math.random()*1500}}
 function updateTraffic(dt){const ps=P.cs,mn=(RB+6)*DS,mx=(nM-6)*DS;CR.spawnT-=dt;
   for(const t of TRAF){
     if(!t.active){if(CR.spawnT<=0&&!BR.on){CR.spawnT=.6;spawnTraffic(t)}continue}
@@ -9462,7 +9466,7 @@ function knockPost(L,q,vx,vz,sp){const K=L.K;q.up=false;L.mesh.setMatrixAt(q.i,_
   if(L.heads){L.heads.setMatrixAt(q.i,_fz);L.heads.instanceMatrix.needsUpdate=true}
   const li=L.lamps.indexOf(q.light);if(li>=0)L.lamps.splice(li,1);
   const d=Math.hypot(vx,vz)||1,dx=vx/d,dz=vz/d,grp=new THREE.Group(),pole=new THREE.Mesh(K.geo,K.mat),head=new THREE.Mesh(lampGeoC,deadHeadMat);
-  head.position.set(0,K.hy,K.hz);pole.castShadow=head.castShadow=true;grp.add(pole,head);grp.position.set(q.x,q.y,q.z);(L.mesh.parent||scene).add(grp);
+  head.position.set(0,K.hy,K.hz);pole.castShadow=head.castShadow=true;grp.add(pole,head);grp.position.set(q.x,q.y,q.z);(K.race?L.mesh.parent||scene:cruiseGroup).add(grp);   // world coordinates: a road chunk's own group sits at the chunk's origin
   // where the head will land decides how far over it ends up (a lamp tipping into a ditch goes past flat)
   const tx=q.x+dx*K.len,tz=q.z+dz*K.len,gy=K.race?heightAt(tx,tz).h:terrainH(tx,tz),rest=Math.acos(clamp((gy+.25-q.y)/K.len,-.45,.25));
   FALLEN.push({grp,race:K.race,len:K.len-.1,x:q.x,z:q.z,y:q.y,ry:q.ry,dx,dz,th:.04,w:clamp(sp*.07,.9,3),bvx:vx*.25,bvz:vz*.25,rest,done:false,age:0});
@@ -9689,7 +9693,7 @@ function buildCruiseWorld(){teardownCruise();ADV.on=!NET.inGame&&!DAILY.on;if(AD
   streamCruise(999,999);skPos.fill(0);skDirty=true;pL.fill(0);
   SCAM.length=0;CAMG.forEach(p=>{p.g.visible=false;p.c=null});Object.assign(CB,{pts:0,mult:0,t:0,dr:0,drT:0,lblT:0});CR.camAt=Math.round((P.cs+700)/DS);CR.prevCs=P.cs;
   CR.st={top:0,best:0,near:0,drifts:0,airs:0,races:0,esc:0,bust:0,cams:0,camTop:0,heat0:CR.heat,cash:0,stns:0};
-  CR.copNext=(Math.floor(CR.heat/HEAT_STEP)+1)*HEAT_STEP;Object.assign(CR,{t:0,tf:0,spawnT:1,vil:false,loc:'',ww:0,fw:0,cw:0,jw:0,mw:0,zone:0,onPad:false,padWas:false,svcI:0,svcT:0,next:'',evTxt:'',race:null,canRace:false,zend:0,nextEv:P.cs+250});TRAIN.cd=4+Math.random()*6;
+  CR.copNext=(Math.floor(CR.heat/HEAT_STEP)+1)*HEAT_STEP;Object.assign(CR,{t:0,tf:0,spawnT:1,vil:false,loc:'',ww:0,fw:0,cw:0,jw:0,mw:0,zone:0,onPad:false,padWas:false,svcI:0,svcT:0,next:'',evTxt:'',race:null,zend:0,nextEv:P.cs+250});TRAIN.cd=4+Math.random()*6;
   if(BR.on)bossGrid();else if(ADV.on&&!ADV.start)setGate(i0+32)}
 function startCruise(){ensureOwned();if(ADV.out){ADV.out=false;paused=false;ADV.stuck=ADV.dry=0}initAudio();if(AC&&AC.state==='suspended')AC.resume();$('menu').classList.add('hidden');$('res').classList.add('hidden');$('sum').classList.add('hidden');toast('GENERATING WORLD…');
   setTimeout(()=>{setMode('cruise');buildCruiseWorld();state='cruise';tiltCenter();
@@ -11311,7 +11315,6 @@ const pad=(()=>{
   if(edge&512){setPause(true);select(pause);return}
   if(edge&4096){photo.open();if(photo.active)select($('photo'));return}
   if(edge&8)driveAction('KeyC');
-  if(edge&4)driveAction('KeyE');
   if(edge&8192)driveAction('KeyR');
   if(edge&49152)driveAction('KeyV',!!(edge&16384));
   if(edge&16)driveAction('KeyG');
@@ -11325,7 +11328,7 @@ const pad=(()=>{
 })();
 
 // debug hook for testing: window.__g
-window.__g={updateCamera,updatePlanes,TPL,get AC(){return AC},get AU(){return AU},MBUS,MUS,MTRACKS,musicTick,nextTrack,initAudio,updateAudio,nitroTrails,NET,drive,setVehicle,applyGfx,composer,renderer,VEH,get VK(){return VK},get TOD(){return TOD},set TOD(v){TOD=v;envT=0},scene,pts,startCruise,goMenu,get mode(){return mode},CRZ:{get WO(){return WO},get CHASE(){return CHASE},COPS,startChase,FUJI,CR,CB,SCAM,cbAdd,cH,rivD,rivRaw,pondGet,PONDS,zk,zoneU,get RS(){return RS},get RB(){return RB},get nM(){return nM},TCH,RCH,TRAF,TRAIN,roadQuery,rAt,CR,terrainH,STN,cityAt,zoneW,COLL,get EV(){return EV},RIV,evInteract,evSpawn,FIN,place:(i,o)=>{genRoad(RS[Math.min(i,nM-1)-RB].p.z+1400);placeOnRoad(i,o);streamCruise(999,999)},genRoad,villageAt},P,AIS,SHORTS,RAMPS,camera,get state(){return state},sim,startRace,keys,sampleAt,applyWeather,hit,GH,get W(){return W},get rec(){return rec},view(p,t){freeCam=p?[p,t]:null},render(){updateCamera(0);sky.position.copy(camera.position);updateLamps();updateFX();updatePlanes(0);composer.render()},PLN};
+window.__g={updateCamera,updatePlanes,TPL,get AC(){return AC},get AU(){return AU},MBUS,MUS,MTRACKS,musicTick,nextTrack,initAudio,updateAudio,nitroTrails,NET,drive,setVehicle,applyGfx,composer,renderer,VEH,get VK(){return VK},get TOD(){return TOD},set TOD(v){TOD=v;envT=0},scene,pts,startCruise,goMenu,get mode(){return mode},CRZ:{get WO(){return WO},get CHASE(){return CHASE},COPS,startChase,FUJI,CR,CB,SCAM,cbAdd,cH,rivD,rivRaw,pondGet,PONDS,zk,zoneU,get RS(){return RS},get RB(){return RB},get nM(){return nM},TCH,RCH,TRAF,TRAIN,roadQuery,rAt,CR,terrainH,STN,cityAt,zoneW,COLL,get EV(){return EV},RIV,evStart,evSpawn,FIN,place:(i,o)=>{genRoad(RS[Math.min(i,nM-1)-RB].p.z+1400);placeOnRoad(i,o);streamCruise(999,999)},genRoad,villageAt},P,AIS,SHORTS,RAMPS,camera,get state(){return state},sim,startRace,keys,sampleAt,applyWeather,hit,GH,get W(){return W},get rec(){return rec},view(p,t){freeCam=p?[p,t]:null},render(){updateCamera(0);sky.position.copy(camera.position);updateLamps();updateFX();updatePlanes(0);composer.render()},PLN};
 </script>
 </body>
 </html>

@@ -15,6 +15,15 @@ The game was called Sunset GP until 2026-12-18. Older entries below use that nam
 - **Landmarks:** a windmill, a lighthouse, a pagoda, a giant maple, an observatory and ice crystals stand at the last stations. A start arch shows the zone's name, or the boss's.
 - **Grand Tour:** the 60-station road below is now the seventh stop on the map and opens after the last boss. Players who already reached stations on it keep them, and have it open from the start.
 
+### Changed: street races
+- **They start by themselves:** drive up to a parked racer and they pull out, match your speed, and the race is on once you're side by side. There's no button, stop or countdown any more.
+- **Levels:** racers start at level 1, and every win makes the next one a level harder and worth $250 more, up to $3,000. Losing keeps the level. Each car has its own level, because rivals are matched to the car. Before, the level came from police heat.
+- A factory car can win the first few levels. After that you need upgrades. The pace levels off at about what a fully upgraded car can beat.
+- While the police are after you, racers stay parked.
+
+### Fixed: street lamps vanishing
+- Lamps you hit in Adventure disappeared instead of falling, because the falling lamp was placed far away from the road. They tip over and stay on the ground again.
+
 ### Changed: steering on phones
 - **Faster response:** the car follows tilt and touch about three times sooner, and straightens up just as fast when you level the phone.
 - **Same feel at every speed:** full tilt now asks for the grip the tyres have at that speed. Before, tilting too far at high speed spun the car. Sliding now comes from the Drift button.
