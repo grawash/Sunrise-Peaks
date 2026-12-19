@@ -6175,8 +6175,8 @@ const VEH={gt:{name:'GT COUPE',a:1.38,b:1.3,k2:1.75,A0:16,vmax:73,grip:37,rear:1
   bike:{name:'SPORT BIKE',a:.72,b:.72,k2:.5,A0:19.5,vmax:72,grip:36,rear:1.25,Cs:210,brake:33,dmax:.5,ds:20,assist:.85,hk:.015,trm:.2,hb:.9,drift:.25,soft:.8,bike:true,track:0,rz:-.72}};
 // Solo driving: every car is a clear step up from the one before. top = km/h flat out, A0 = launch, plus grip and brakes.
 // Multiplayer keeps the closer factory numbers above, so friends race on equal terms whatever they own.
-const CLASS={hatch:{top:180,A0:13,grip:36,brake:34},rally:{top:200,A0:14.5,grip:36,brake:34},muscle:{top:220,A0:16.5,grip:36,brake:34},
-  bike:{top:240,A0:19,grip:38,brake:36},gt:{top:260,A0:17.5,grip:40,brake:39},sedan:{top:280,A0:18.5,grip:41,brake:40},wedge:{top:310,A0:20.5,grip:44,brake:44}};
+const CLASS={hatch:{top:168,A0:13,grip:36,brake:34},rally:{top:186,A0:14.5,grip:36,brake:34},muscle:{top:205,A0:16.5,grip:36,brake:34},
+  bike:{top:224,A0:19,grip:38,brake:36},gt:{top:242,A0:17.5,grip:40,brake:39},sedan:{top:260,A0:18.5,grip:41,brake:40},wedge:{top:288,A0:20.5,grip:44,brake:44}};
 const vCap=(A,T)=>A/(A/T-.04);   // the drive model's speed limit that settles at T m/s once air drag (.04 per m/s) is taken off
 // ---- Adventure: fixed roads with fuel stations as checkpoints. Six zones, then the Grand Tour through all of them
 // per station: road sample, then the generator's state 900 m before it (sample, x, z, heading, coast x, bias, height), region
@@ -6210,12 +6210,12 @@ const ZONE_ST=[
 // seq: landscapes along the road, ~4 km each (s valleys, c coast, j sakura, f autumn, m mountains, w snow); at: where in the first one it starts
 // boss: their car, the top speed they hold (km/h), how hard they corner (g, .6 if not given), race length (m) and the look you win with the car
 const ROADS=[
- {k:'s',name:'Green Valleys',seed:31,seq:'s',at:.05,boss:{name:'MOSS',hue:'hue-rotate(118deg) saturate(.75)',car:'rally',top:203,len:4200,look:{paint:'#3f8f46',finish:1,accent:'#f4e3b2',glowColor:'#6bff56'}}},
- {k:'c',name:'Sunny Coast',seed:112,seq:'ccsc',at:.05,boss:{name:'MARLIN',hue:'hue-rotate(184deg) brightness(1.6)',car:'muscle',top:228,len:4800,look:{paint:'#17cab2',finish:1,accent:'#f4f4f4',glowColor:'#28eeff'}}},
- {k:'j',name:'Sakura Valley',seed:52,seq:'jjjc',at:.05,boss:{name:'HANA',hue:'hue-rotate(-24deg) brightness(1.6) saturate(.6)',car:'bike',top:250,len:5300,look:{paint:'#ff69a3',finish:3,accent:'#f4f4f4',glowColor:'#ff36b9'}}},
- {k:'f',name:'Autumn Woods',seed:131,seq:'ffsf',at:.05,boss:{name:'EMBER',hue:'hue-rotate(20deg) brightness(1.15)',car:'gt',top:267,len:5800,look:{paint:'#ff6a21',finish:1,accent:'#151524',glowColor:'#ff3624'}}},
- {k:'m',name:'Mountain Pass',seed:148,seq:'mmfmmmfmmmfmmmmmmmfm',at:.05,boss:{name:'GRANITE',hue:'hue-rotate(230deg) saturate(.3) brightness(1.1)',car:'sedan',top:311,len:6300,look:{paint:'#394258',finish:2,accent:'#ffbd34',glowColor:'#ffb719'}}},
- {k:'w',name:'Snowy Highlands',seed:85,seq:'wwmwwmwwmwwmwwmwwwwm',at:.05,boss:{name:'AURORA',hue:'hue-rotate(272deg) brightness(1.3)',car:'wedge',top:308,g:.53,len:7000,look:{paint:'#7545f5',finish:3,accent:'#20ead6',glowColor:'#28eeff'}}},
+ {k:'s',name:'Green Valleys',seed:31,seq:'s',at:.05,boss:{name:'MOSS',hue:'hue-rotate(118deg) saturate(.75)',car:'rally',top:189,len:4200,look:{paint:'#3f8f46',finish:1,accent:'#f4e3b2',glowColor:'#6bff56'}}},
+ {k:'c',name:'Sunny Coast',seed:112,seq:'ccsc',at:.05,boss:{name:'MARLIN',hue:'hue-rotate(184deg) brightness(1.6)',car:'muscle',top:212,len:4800,look:{paint:'#17cab2',finish:1,accent:'#f4f4f4',glowColor:'#28eeff'}}},
+ {k:'j',name:'Sakura Valley',seed:52,seq:'jjjc',at:.05,boss:{name:'HANA',hue:'hue-rotate(-24deg) brightness(1.6) saturate(.6)',car:'bike',top:232,len:5300,look:{paint:'#ff69a3',finish:3,accent:'#f4f4f4',glowColor:'#ff36b9'}}},
+ {k:'f',name:'Autumn Woods',seed:131,seq:'ffsf',at:.05,boss:{name:'EMBER',hue:'hue-rotate(20deg) brightness(1.15)',car:'gt',top:248,len:5800,look:{paint:'#ff6a21',finish:1,accent:'#151524',glowColor:'#ff3624'}}},
+ {k:'m',name:'Mountain Pass',seed:148,seq:'mmfmmmfmmmfmmmmmmmfm',at:.05,boss:{name:'GRANITE',hue:'hue-rotate(230deg) saturate(.3) brightness(1.1)',car:'sedan',top:289,len:6300,look:{paint:'#394258',finish:2,accent:'#ffbd34',glowColor:'#ffb719'}}},
+ {k:'w',name:'Snowy Highlands',seed:85,seq:'wwmwwmwwmwwmwwmwwwwm',at:.05,boss:{name:'AURORA',hue:'hue-rotate(272deg) brightness(1.3)',car:'wedge',top:286,g:.53,len:7000,look:{paint:'#7545f5',finish:3,accent:'#20ead6',glowColor:'#28eeff'}}},
  {k:'t',name:'Grand Tour',seed:7,seq:'smjcwf',at:.4,st:TOUR_ST}];
 const TOUR=6;for(let z=0;z<TOUR;z++)ROADS[z].st=ZONE_ST[z];
 const ADV={on:false,start:0,zone:0,at:new Map,level:new Set,solid:new Set},advSigns=new Map;
@@ -6226,11 +6226,12 @@ function useRoad(z){ADV.zone=z;ADV_ST=ROADS[z].st;ADV_END=ADV_ST.length?ADV_ST[A
   // the road stays level along every forecourt, on solid ground (no bridge or tunnel) a little past it
   ADV_ST.forEach((a,n)=>{ADV.at.set(a[0],n+1);advSigns.set(a[0]-500,0).set(a[0]-250,1);for(let j=-52;j<=52;j++){ADV.solid.add(a[0]+j);if(Math.abs(j)<35)ADV.level.add(a[0]+j)}})}
 Object.assign(ADV,{out:false,last:0,stuck:0,dry:0,warn:0});
-// range: kilometres on a stock tank at full throttle; FUEL_X: what each tank level multiplies it by
-const FUEL_KM={hatch:4.7,rally:6.8,muscle:7.2,bike:6.8,gt:8.8,sedan:10,wedge:12},FUEL_X=[1,1.35,1.75,2.2,2.75,3.4,4.2];
+// range: kilometres on a stock tank at full throttle; FUEL_X: what each tank level multiplies it by. In the zone each car is
+// meant for (hatch the first, rally the second...) a stock tank gets to station 2 or 3, and level 3 is enough for the whole zone.
+const FUEL_KM={hatch:3,rally:3.95,muscle:4.9,bike:5.8,gt:6.6,sedan:8,wedge:10},FUEL_X=[1,1.25,1.55,1.95,2.5,3.4,4.8];
 for(const k in VEH)VEH[k].range=FUEL_KM[k]*1000;
 const CAR_PRICE={hatch:0,rally:15000,muscle:25000,bike:35000,gt:50000,sedan:80000,wedge:150000};
-const PART_LV=5,PART_PRICE=[400,900,1800,3500,6500],PART_W={engine:1.2,turbo:1.4,brakes:.8,springs:.6,tank:.7,weight:.8},LINEUP=Object.keys(CAR_PRICE),TANK_PRICE=[800,2000,4500,9000,16000,28000],PART_K={hatch:1,rally:1.2,muscle:1.4,bike:1.4,gt:1.6,sedan:1.9,wedge:2.4};
+const PART_LV=5,PART_PRICE=[400,900,1800,3500,6500],PART_W={engine:1.2,turbo:1.4,brakes:.8,springs:.6,tank:.7,weight:.8},LINEUP=Object.keys(CAR_PRICE),TANK_PRICE=[800,2000,3800,8000,16000,28000],PART_K={hatch:1,rally:1.2,muscle:1.4,bike:1.4,gt:1.6,sedan:1.9,wedge:2.4};
 // the player's progress: money, cars, bought part levels, boss paints, and per road the farthest station, where the next
 // drive starts and the best place against the boss. best and start are shortcuts to the road that is picked.
 const BANK=(()=>{let r;try{r=JSON.parse(localStorage.getItem('sgp_adv'))}catch(_){}
@@ -6891,7 +6892,7 @@ function tuneSpec(k,b,mp){
  // T0/T: factory and current flat-out speed in m/s. vN/AN: speed limit and push while nitro burns
  s.mp=!!mp;s.df=mp?0:3e-5;   // downforce: the faster, the more grip (about +28% at 350 km/h)
  if(mp){s.T=s.T0=s.A0/(s.A0/s.vmax+.04);s.vN=94;s.AN=s.A0*1.8}
- else{s.T0=s.top/3.6;s.T=s.T0*(1+.035*b.turbo);s.vmax=vCap(s.A0,s.T);s.AN=Math.min(s.A0*1.8,36);s.vN=vCap(s.AN,s.T+14)}
+ else{s.T0=s.top/3.6;s.T=s.T0*(1+.035*b.turbo);s.vmax=vCap(s.A0,s.T);s.AN=Math.min(s.A0*1.8,36);s.vN=vCap(s.AN,s.T+13)}
  s.tune=tuneRows.slice(0,8).map(([id])=>b[id]).join('').replace(/^0+$/,'');
  return s
 }
@@ -7123,7 +7124,7 @@ let GH=null;
 const ghostMat=new THREE.MeshBasicMaterial({color:C3(.35,.9,1.4),transparent:true,opacity:.3,depthWrite:false});
 buildGhost();
 let ghost=null,record=Infinity,rec=[],ghostOn=true;const GDT=.05;
-const GHK=()=>'sgp_ghost2_'+(MAPK==='circuit'?'':MAPK+'_')+(VK==='gt'?'':VK+'_')+weather+(P.spec.tune?'_t'+P.spec.tune:'');
+const GHK=()=>'sgp_ghost3_'+(MAPK==='circuit'?'':MAPK+'_')+(VK==='gt'?'':VK+'_')+weather+(P.spec.tune?'_t'+P.spec.tune:'');
 function loadGhost(){ghost=null;record=Infinity;try{const g=JSON.parse(localStorage.getItem(GHK())||'null');if(g&&g.s){ghost=g.s;record=g.t}}catch(e){}}
 function saveGhost(t){ghost=rec;record=t;try{localStorage.setItem(GHK(),JSON.stringify({t,s:rec}))}catch(e){}}
 function recordGhost(){const lt=raceT-P.lapStart;while(rec.length/6<=lt/GDT)for(const v of[P.pos.x,P.pos.y,P.pos.z,P.h,P.pitch,P.roll])rec.push(Math.round(v*100)/100)}
@@ -9189,7 +9190,7 @@ function rivalAI(R,dt,race){const lv=Math.min(race.lv,5),ri=clamp(Math.floor(R.s
   R.tailM.color.setRGB(vt<R.v-1?10:2,vt<R.v-1?.35:.08,vt<R.v-1?.25:.05);for(const w of R.wheels)w.spin.rotation.x+=R.v*dt/.37;
   if(R.flames)R.flames.forEach(f=>f.visible=false)}
 // ================= police chases: every HEAT_STEP heat the cops come after you; get ESC_D metres clear and they give up =================
-const HEAT_STEP=300,ESC_D=420,COPS=[];let CHASE=null,SIR=null,LHIT=0;CR.copNext=1e9;CR.hitCd=0;
+const HEAT_STEP=300,ESC_D=380,COPS=[];let CHASE=null,SIR=null,LHIT=0;CR.copNext=1e9;CR.hitCd=0;
 function copCar(){const c=makeCar(0xf2f4f6,{model:'sedan',stripe:0x14181e,wing:false});c.car.remove(c.spot);
   c.body.remove(c.spoiler);const bb=new THREE.Box3().setFromObject(c.body);c.body.add(c.spoiler);const bar=new THREE.Group(),base=new THREE.Mesh(new THREE.BoxGeometry(1.25,.12,.32),new THREE.MeshStandardMaterial({color:0x1a1c20,roughness:.5}));
   const mr=new THREE.MeshBasicMaterial({color:C3(.3,.02,.02)}),mbl=new THREE.MeshBasicMaterial({color:C3(.02,.04,.3)}),lr=new THREE.Mesh(new THREE.BoxGeometry(.56,.17,.27),mr),lb=new THREE.Mesh(new THREE.BoxGeometry(.56,.17,.27),mbl);
@@ -9215,10 +9216,13 @@ function copFX(C,dt,brk){
   for(const w of C.wheels)w.spin.rotation.x+=C.v*dt/.37;if(C.flames)C.flames.forEach(f=>f.visible=false);
   C.ph+=dt;const f=(C.ph*6.5)%2<1,q=(C.ph*13)%2<1;C.mr.color.setRGB(f&&q?9:.25,f&&q?.4:.02,f&&q?.3:.02);C.mbl.color.setRGB(!f&&q?.3:.02,!f&&q?.9:.04,!f&&q?9:.25);
   C.tailM.color.setRGB(brk?10:2,brk?.35:.08,brk?.25:.05)}
+// what a cop can hold flat out. They start about level with your car, higher heat a little above it, and slowly tire: keep
+// driving fast and clean and you lose them within a minute or so, which a small tank allows. Slow down or crash and they're back.
+function copTop(k){const lv=Math.min(5,CHASE.lv);return(P.spec.T0*.6+P.spec.T*.4)*k*(1-.2*clamp((CHASE.t-14-lv*3)/45,0,1))}
 // you left the road: once a cop is close it follows you across open country, then rejoins the road when you do
 function offRoad(){return Math.abs(P.off)>HW+5}
 function copLeaveRoad(C){if(!offRoad()||P.tunZ||P.brZ||C.pos.distanceTo(P.pos)>320)return false;C.free=true;C.ri=P.ci;return true}
-function copFree(C,dt){const lv=Math.min(5,CHASE.lv),top=(P.spec.T0*.6+P.spec.T*.4)*(.92+.017*lv),pv=Math.hypot(P.vx,P.vz);
+function copFree(C,dt){const lv=Math.min(5,CHASE.lv),top=copTop(.92+.017*lv),pv=Math.hypot(P.vx,P.vz);
   const dist=Math.hypot(P.pos.x-C.pos.x,P.pos.z-C.pos.z),lead=clamp(dist/60,0,1.2);
   let want=Math.atan2(P.pos.x+P.vx*lead-C.pos.x,P.pos.z+P.vz*lead-C.pos.z);
   if(C.av>0){C.av-=dt;want=C.avH}   // going round a tree, house or the edge of a lake
@@ -9241,7 +9245,7 @@ function copFree(C,dt){const lv=Math.min(5,CHASE.lv),top=(P.spec.T0*.6+P.spec.T*
   if(!offRoad()){const q=roadQuery(C.pos.x,C.pos.z,C.ri);C.ri=q.i;
     if(Math.abs(q.off)<HW-1&&Math.abs(C.y-q.y)<1.5&&!q.tun&&Math.abs(wrapA(C.h-rAt(q.s).h))<.9){C.free=false;C.s=q.s;C.off=C.lane=q.off;C.offV=0}}
   copFX(C,dt,vt<C.v-1)}
-function copAI(C,dt){if(C.free||copLeaveRoad(C))return copFree(C,dt);const ri=clamp(Math.floor(C.s/DS),RB,nM-3),gap=P.cs-C.s,pv=Math.max(0,P.vRoad||0),top=(P.spec.T0*.6+P.spec.T*.4)*(1.05+.013*Math.min(5,CHASE.lv));
+function copAI(C,dt){if(C.free||copLeaveRoad(C))return copFree(C,dt);const ri=clamp(Math.floor(C.s/DS),RB,nM-3),gap=P.cs-C.s,pv=Math.max(0,P.vRoad||0),top=copTop(1.01+.013*Math.min(5,CHASE.lv));
   let vt=gap>30?top:gap>4?Math.min(top,pv+3+gap*.18):gap>-12?pv*.85:pv<3?-7:Math.max(0,pv-4);   // overshot a stopped player: back up to them
   const offR=Math.abs(P.off)>HW+5;if(offR&&Math.abs(gap)<25)vt=0;   // you left the road: they wait at the roadside
   for(let j=2;j<60&&ri+j+2<nM-1;j+=2){const a=RS[ri+j-1-RB],b=RS[ri+j+2-RB];let dh=b.h-a.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));const k=Math.abs(dh)/(3*DS);if(k<1e-4)continue;
@@ -9513,6 +9517,7 @@ function updateCruise(dt){
   if(ADV.on&&P.fuel<=0){thr=0;boostKey=false;if(P.vF<1)brk=0}
   const air=P.air,surf=P.surf;
   drive(dt,{thr,brk,hand,st,an,boost:boostKey},P.spec.dirt?{mu:surf===2?.95:surf===1?.95:1,vmaxF:surf===2?.97:surf===1?.97:1,drag:surf===2?.05:surf===1?.05:.04,pit:false}:{mu:surf===2?.7:surf===1?.75:1,vmaxF:surf===2?.78:surf===1?.88:1,drag:surf===2?.16:surf===1?.1:.04,pit:false});
+  if(ADV.on&&P.fuel<=0&&!P.air){const k=Math.exp(-.06*dt);P.vx*=k;P.vz*=k}   // the dead engine drags: it rolls a short way, not a kilometre
   let fx=Math.sin(P.h),fz=Math.cos(P.h);const lx=fz,lz=-fx;let vF=P.vF,vL=P.vL;const sp=Math.abs(vF);
   P.nitro=P.boost?Math.max(0,P.nitro-.22*dt/P.spec.tank):Math.min(1,P.nitro+(Math.abs(vL)>5&&surf!==2&&!air?.16:.03)*dt);
   P.pos.x+=P.vx*dt;P.pos.z+=P.vz*dt;
