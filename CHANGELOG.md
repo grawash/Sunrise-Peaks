@@ -4,6 +4,36 @@ The game was called Sunset GP until 2026-12-18. Older entries below use that nam
 
 ## 2026-12-19
 
+### New: Adventure mode (replaces Cruise)
+- **One fixed road:** the road is now the same on every drive, with 60 fuel stations over about 860 km. The first is 2.4 km from the start, and each gap is longer than the one before, up to 26 km.
+- **Fuel:** the car burns fuel, and nitro burns it faster. The panel shows the fuel bar and the range left, with warnings when fuel is low. When the tank is empty the engine cuts out and the car rolls to a stop.
+- **Progress bar:** the top of the screen shows how far you are between the last station and the next one. The lighter part is how far your fuel will take you, and the red part is out of reach.
+- **Finding the station:** road signs 1 km and 500 m before it, then a simple sunset-coloured arrow at the top of the screen and another over the station.
+- **Stations:** driving past one instantly fills the tank and nitro and repairs the car, for free. There's no need to stop.
+- **Checkpoints:** reaching a new station pays $500 plus $100 × its number, once only, whichever car you drive. New drives start from the last station reached. "Start from" in the menu picks any earlier one, and replaces the region picker.
+- **Out of fuel screen:** shows the drive's stats and how far the next station was. It also shows the next thing worth buying and how close you are to it, with a button to the Garage. In the phone app, watching an ad fills the tank and the drive continues. Otherwise restart from the last station.
+
+### New: money, locked cars and paid upgrades
+- **Earning:** drifts, near misses, big air and speed traps (when the combo is banked), street races, police escapes, new stations, Quick Race finishes and the Daily Run. Getting busted costs 10% of your money, at most $1,000.
+- **Cars:** everyone starts with the Hot Hatch. The others cost $15,000 (Terra 4x4), $25,000 (Muscle), $35,000 (Sport Bike), $50,000 (GT Coupe), $80,000 (Kaido R) and $150,000 (Rosso 88).
+- **Real steps between cars:** top speeds now run from 180 km/h (Hot Hatch) to 310 km/h (Rosso 88), with matching acceleration, grip, brakes and nitro. Before, every car was between 206 and 228 km/h and nitro took them all to the same speed. Pricier cars also have bigger tanks.
+- **Upgrades cost money**, and parts you buy stay yours. Each has 5 levels, and a fully upgraded Hot Hatch reaches 212 km/h. The new **Fuel tank** upgrade has 6 levels and takes the range up to 4.2×. Paint and looks are still free.
+- **Existing players:** cars and free upgrades from before are locked again. Paint and looks are kept.
+- **Rivals and police** are matched to your car's class, so upgrades are what put you ahead. Ghost laps start fresh, because the cars drive differently.
+- **Multiplayer:** all cars stay open there, with factory performance, no fuel and no money. Its Cruise option is now called Open Road.
+
+### Changed: Garage
+- **Upgrades first:** each part shows what it does in real numbers (for example "Top speed 180 → 186 km/h"), its level and its price. One tap buys and fits it. The fuel tank is marked when the next station is out of range.
+- **All cars in a row** with prices. Locked cars show how they compare with yours and what they reach fully upgraded.
+- **Green marks** show when you can afford something: on the Garage button in the menu and on every results screen, on the cars, and next to your money while driving.
+- **Simpler:** paint and looks save as you change them. Drive takes the car straight out, Back returns to where you were.
+
+### Changed: fuel stations
+- **New model:** pumps with hoses on islands, a canopy with a proper sign, a shop with windows, vending machines and a price sign at the entry. Nothing glows by day. The lights come on at night.
+- **Clear entry:** the price sign no longer stands in the lane to the pumps.
+- **Clear grounds:** city blocks, houses and lanterns no longer appear on top of a station.
+- **Level ground:** the road and the ground around a station are now flat.
+
 ### New: ads in the phone app (AdMob)
 - **Full-screen ads at breaks:** an ad can appear when you tap a button on a results screen, and the button does its job once the ad is closed. Ads never show during a drive, not in the first 3 minutes, at least 3 minutes apart, and only after 2 or more results screens.
 - **Consent:** players who need one get Google's consent form, and an AD PRIVACY button in Settings lets them change their choice. iPhones also show Apple's tracking prompt.

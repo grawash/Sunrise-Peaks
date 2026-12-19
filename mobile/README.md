@@ -27,12 +27,13 @@ Native settings already made:
 `ads.config.json` holds the ad unit IDs and the rules for when ads show. For now it uses **Google's test ads**, which are safe to tap.
 
 - **When ads show:** a full-screen ad sometimes appears when the player taps a button on a results screen (race results, Drive Over, Daily Run). The button does its job once the ad is closed. Ads never show during a drive.
-- **How often:** not in the first 3 minutes after launch, at least 3 minutes apart, and only after 2 or more results screens. Change this under `rules`.
+- **Rewarded ad:** when the tank runs out in Adventure, the player can choose to watch an ad for a full tank. There is no limit on how often. It also resets the timer for full-screen ads.
+- **How often (full-screen ads):** not in the first 3 minutes after launch, at least 3 minutes apart, and only after 2 or more results screens. Change this under `rules`.
 - **Consent:** on launch the app asks Google's consent tool whether the player needs a consent form (EU/UK and some US states) and shows it if so. Where the law requires a way to change that choice later, an **AD PRIVACY** button appears in Settings. On iPhones the app then shows Apple's tracking prompt.
 - **Sound:** the game goes silent while an ad is on screen.
 
 To go live:
-1. Create an AdMob account, add the Android and iOS apps, and make an **interstitial** ad unit for each.
+1. Create an AdMob account, add the Android and iOS apps, and make an **interstitial** and a **rewarded** ad unit for each.
 2. Put the ad unit IDs in `ads.config.json` and set `"testing": false`.
 3. Put the **app IDs** (the ones with `~`) in `android/app/src/main/res/values/strings.xml` (`admob_app_id`) and in `ios/App/App/Info.plist` (`GADApplicationIdentifier`).
 4. In AdMob, under Privacy & messaging, create a GDPR message and a US states message. Without them, the consent form can't appear and the app only requests non-personalised ads.

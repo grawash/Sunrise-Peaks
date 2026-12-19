@@ -5,7 +5,8 @@
 //  - saves (localStorage "sgp_*" keys) are mirrored to native storage, because iOS/Android may clear WebView storage
 //  - the Android back button closes menus / pauses, and leaves the app from the main menu
 //  - AdMob (ads.config.json): consent form where the law needs one, the iOS tracking prompt, and a full-screen
-//    ad now and then when the player taps a button on a results screen (never during a drive)
+//    ad now and then when the player taps a button on a results screen (never during a drive); on the out-of-fuel
+//    screen the player can also choose to watch a rewarded ad for a full tank (window.SGP_reward)
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,13 +45,22 @@ window.SGP_APP=1;window.SGP_SHARE_URL=${JSON.stringify(SHARE_URL)};
  document.addEventListener('click',function(e){if(pass||!e.isTrusted)return;var b=e.target&&e.target.closest&&e.target.closest('button');
   if(!b||!BTN[b.id]||(b.id==='again'||b.id==='tomenu')&&b.textContent.indexOf('LOBBY')>=0)return;
   if(adBreak(function(){pass=true;try{b.click()}finally{pass=false}})){e.stopImmediatePropagation();e.preventDefault()}},true);
+ // rewarded ad on the out-of-fuel screen: cb(true) only once the reward was earned and the ad is closed
+ var rw=false,rl=false,rcb=null,won=false,rt=0;
+ function loadR(){if(!can||!cfg.rewarded||rw||rl)return;rl=true;M.prepareRewardVideoAd({adId:cfg.rewarded,isTesting:ADS.testing,immersiveMode:true,npa:npa})
+  .then(function(){rl=false;rw=true;if(rcb&&!showing)showR()},function(){rl=false;if(rcb)endR(false);setTimeout(loadR,60000)})}
+ function endR(ok){var f=rcb;rcb=null;clearTimeout(rt);if(showing){showing=false;if(window.SGP_audio)window.SGP_audio(true)}if(ok){last=Date.now();breaks=0}if(f)f(ok);if(!rw)setTimeout(loadR,500)}
+ function showR(){clearTimeout(rt);showing=true;rw=false;won=false;if(window.SGP_audio)window.SGP_audio(false);M.showRewardVideoAd().catch(function(){endR(false)})}
+ if(cfg.rewarded){M.addListener('onRewardedVideoAdReward',function(){won=true});
+  M.addListener('onRewardedVideoAdDismissed',function(){setTimeout(function(){endR(won)},200)});M.addListener('onRewardedVideoAdFailedToShow',function(){endR(false)});
+  window.SGP_reward=function(cb){if(rcb||showing)return cb(false);rcb=cb;if(rw)return showR();if(!can)return endR(false);rt=setTimeout(function(){if(!showing)endR(false)},12000);loadR()}}
  window.SGP_privacy=function(){M.showPrivacyOptionsForm().catch(function(){})};
  function start(){M.initialize({initializeForTesting:ADS.testing}).then(function(){return M.requestConsentInfo()})
   .then(function(ci){return ci.isConsentFormAvailable&&ci.status==='REQUIRED'?M.showConsentForm():ci})
   .then(function(ci){can=ci.canRequestAds!==false;if(ci.privacyOptionsRequirementStatus==='REQUIRED')document.body.classList.add('adpriv')},
         function(){can=true;npa=true})   // no consent message available: only non-personalised ads
   .then(function(){if(C.getPlatform()!=='ios')return;return M.trackingAuthorizationStatus().then(function(s){if(s&&s.status==='notDetermined')return M.requestTrackingAuthorization()})})
-  .catch(function(){}).then(load)}
+  .catch(function(){}).then(function(){load();loadR()})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,1500)});else setTimeout(start,1500);
 })();
 </script>`;
