@@ -4,9 +4,25 @@ The game was called Sunset GP until 2026-12-18. Older entries below use that nam
 
 ## 2026-12-19
 
+### New: redesigned Sport Bike and rider
+- **The bike** is a new model in the same cut-facet style as the cars: one full fairing with a pointed nose and twin headlights, racing stripes in the accent colour, a visible engine, gold forks, a chain, spoked rims, a wider rear tyre and twin exhausts under the tail, each with its own nitro flame.
+- **The rider** wears racing leathers in the bike's colour, with a back hump, knee guards, boots, gloves and a proper full-face helmet.
+- In a crash the nose, screen, tail and exhaust still break off, now together with their stripes and lights. The menu and garage pictures show the new bike.
+
+### Fixed and changed: nitro in the air, and hills
+- **Nitro does nothing in mid-air** any more. Holding it during a jump used to add speed without limit. It also uses no nitro until you land.
+- **Hills change your speed:** climbing costs acceleration and top speed, going downhill gives a little extra. A 10% climb takes about 25 to 30 km/h off the top speed. It applies to opponents, bosses and police too, so races and chases stay fair.
+- **Ghost laps start over,** because the old ones were driven without hills slowing the car.
+
+### Changed: simpler main menu, and bosses unlock cars
+- **Quick Race asks for the track:** pick one and the race starts. The bar at the bottom of the menu now only has the vehicle and the weather. The zone is chosen on the Adventure map, as before.
+- **Cars go on sale zone by zone:** a top 3 finish in a zone's boss race puts the boss's car on sale in the Garage, and beating the boss still wins it for free. Before, every car could be bought from the start. Cars you already own stay yours.
+- **Garage:** cars that aren't on sale yet show their zone and how to get them, with a button that opens the map there.
+- **"Next" on the results screen** only suggests things you can really buy.
+
 ### New: zones and boss races in Adventure
 - **Six zones**, each with its own road and 8 stations: Green Valleys, Sunny Coast, Sakura Valley, Autumn Woods, Mountain Pass and Snowy Highlands. They run from 29 to 79 km, and the gaps between stations grow from zone to zone.
-- **Zone map:** Adventure (and the Zone button in the menu) opens a map with every zone, the stations reached, and the boss and their car. Pick a station there to start from.
+- **Zone map:** Adventure opens a map with every zone, the stations reached, and the boss and their car. Pick a station there to start from.
 - **Boss race:** reaching station 8 ends the drive and opens a race against the zone's boss and four others. There is no traffic, police or fuel use. It can be raced again as often as you like without driving the zone again, also from the pause menu.
 - **Top 3 opens the next zone.** Beating the boss is optional, and wins their car in their own paint. If you already own that car, you get 30% of its price and the boss's paint in the Garage instead.
 - **Bosses:** MOSS (Terra 4x4), MARLIN (Muscle), HANA (Sport Bike), EMBER (GT Coupe), GRANITE (Kaido R) and AURORA (Rosso 88).
