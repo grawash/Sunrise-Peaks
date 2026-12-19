@@ -15,6 +15,10 @@ The game was called Sunset GP until 2026-12-18. Older entries below use that nam
 - **Landmarks:** a windmill, a lighthouse, a pagoda, a giant maple, an observatory and ice crystals stand at the last stations. A start arch shows the zone's name, or the boss's.
 - **Grand Tour:** the 60-station road below is now the seventh stop on the map and opens after the last boss. Players who already reached stations on it keep them, and have it open from the start.
 
+### New: app icon and splash screen
+- **App icon:** the red Hot Hatch in front of the mountains and the rising sun, drawn by hand as vector shapes. On Android it comes in layers, so it fits any icon shape, and has a one-colour version for themed home screens.
+- **Splash screen:** the same picture with the game's title. On Android it stays until the menu is ready, so there is no blank or half-loaded screen at startup. The title needs Android 12 or newer.
+
 ### New: graphics levels and automatic quality
 - **Four levels: Low, Medium, High and Ultra.** They replace Quality and Performance. Ultra is pixel-for-pixel the old Quality. Low shows scenery to 560 m instead of 820 m, with simpler shadows, less glow and less grass, and draws about half as much per frame.
 - **Auto (the default):** the first drive starts with a short speed test that picks a level. While driving, the game steps down if frames get slow and tries a step up once they are smooth. It remembers the result for that device. Tap Auto again in Settings to run the test again.

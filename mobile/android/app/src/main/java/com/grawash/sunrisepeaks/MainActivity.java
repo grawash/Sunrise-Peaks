@@ -2,18 +2,33 @@ package com.grawash.sunrisepeaks;
 
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.Display;
 import android.view.WindowManager;
+import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
+import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
 
+    private volatile boolean ready = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // keep the splash picture up until the game has loaded (20 seconds at most), so there is no blank screen in between
+        final long start = SystemClock.uptimeMillis();
+        SplashScreen.installSplashScreen(this).setKeepOnScreenCondition(() -> !ready && SystemClock.uptimeMillis() - start < 20000);
+        bridgeBuilder.addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageLoaded(WebView webView) {
+                ready = true;
+            }
+        });
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // a racing game: keep the screen on while it's open
