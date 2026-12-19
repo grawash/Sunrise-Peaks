@@ -4,6 +4,9 @@ The game was called Sunset GP until 2026-12-18. Older entries below use that nam
 
 ## 2026-12-19
 
+### Fixed: combo score covering the race position
+- **In boss and street races** the combo now sits below your position ("1ST / 6"), on phones and computers. On phones it is also smaller during a race, and pop-up messages moved down to make room.
+
 ### New: redesigned Sport Bike and rider
 - **The bike** is a new model in the same cut-facet style as the cars: one full fairing with a pointed nose and twin headlights, racing stripes in the accent colour, a visible engine, gold forks, a chain, spoked rims, a wider rear tyre and twin exhausts under the tail, each with its own nitro flame.
 - **The rider** wears racing leathers in the bike's colour, with a back hump, knee guards, boots, gloves and a proper full-face helmet.

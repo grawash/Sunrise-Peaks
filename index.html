@@ -419,16 +419,22 @@ kbd{display:inline-grid;place-items:center;min-width:26px;font:800 12px/1 var(--
 #apGuide svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 5px #1a0b2c99)}#apGuide span{display:grid;gap:4px;text-shadow:0 2px 6px #1a0b2c}
 #apGuide b{font:italic 800 26px/1 var(--sport);white-space:nowrap}#apGuide small{font:800 12px/1 var(--text);letter-spacing:.07em;white-space:nowrap;color:#ffd79a}#apGuide small:empty{display:none}
 body.advhud #combo{top:104px}body.advhud #crace{top:96px}body.advhud #toast{top:max(25%,150px)}body.guiding #combo{top:176px}body.guiding #crace{top:166px}body.guiding #toast{top:max(36%,200px)}
+/* race position showing: the combo moves below it */
+#crace:not(.hidden)~#combo{margin-top:66px}body.advhud #crace:not(.hidden)~#toast{top:max(25%,300px)}body.guiding #crace:not(.hidden)~#toast{top:max(36%,372px)}
 @media(orientation:landscape){.touchui.advhud #ticons{left:auto;right:calc(10px + env(safe-area-inset-right));transform:none}}
 @media(max-height:550px) and (orientation:landscape){
  #aprog{top:calc(7px + env(safe-area-inset-top));width:44vw}.apRow{padding:6px 11px;gap:8px}.apRow b{font-size:14px}.apBar{height:9px}#apCar{height:18px;margin-top:-9px;width:6px}
  .apTxt{font-size:11px;margin-top:3px}#apGuide{gap:8px;margin-top:3px}#apGuide svg{width:31px;height:31px}#apGuide b{font-size:18px}#apGuide small{font-size:11px}
  body.advhud #combo{top:54px}body.advhud #crace{top:54px}body.advhud #toast,body.guiding #toast{top:48%}body.guiding #combo,body.guiding #crace{top:102px}
+ #crace .val{font-size:30px}#crace .sub{font-size:12px}#crace:not(.hidden)~#combo{margin-top:48px}
+ #crace:not(.hidden)~#combo .cm{font-size:26px}#crace:not(.hidden)~#combo .cp{font-size:17px}#crace:not(.hidden)~#combo .cb{margin-top:3px}#crace:not(.hidden)~#combo .cl{font-size:14px;margin-top:4px}
+ body.advhud #crace:not(.hidden)~#toast{top:50%}body.guiding #crace:not(.hidden)~#toast{top:64%}
 }
 @media(orientation:portrait) and (max-width:700px){
  #aprog{top:calc(8px + env(safe-area-inset-top));width:calc(100vw - 20px)}.apRow{padding:7px 12px;gap:9px}.apRow b{font-size:15px}#apGuide b{font-size:20px}#apGuide svg{width:36px;height:36px}
  body.advhud.touchui #ch,body.advhud #ch{top:calc(64px + env(safe-area-inset-top))}body.advhud.touchui #ticons{top:calc(66px + env(safe-area-inset-top))}
  body.advhud #combo{top:calc(205px + env(safe-area-inset-top))}body.guiding #aprog #apGuide{margin-top:150px}body.advhud #toast,body.guiding #toast{top:34%}
+ body.advhud #crace{top:calc(163px + env(safe-area-inset-top))}#crace:not(.hidden)~#combo{margin-top:30px}body.advhud #crace:not(.hidden)~#toast,body.guiding #crace:not(.hidden)~#toast{top:max(42%,355px)}
 }
 #ch #cheat{color:#ff967c!important;border-top:1px solid #ffffff35;padding-top:6px;margin-top:8px!important}
 #ch #cwant{font-size:15px}
