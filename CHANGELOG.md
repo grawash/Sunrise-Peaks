@@ -4,13 +4,33 @@ The game was called Sunset GP until 2026-12-18. Older entries below use that nam
 
 ## 2026-12-19
 
+### New: zones and boss races in Adventure
+- **Six zones**, each with its own road and 8 stations: Green Valleys, Sunny Coast, Sakura Valley, Autumn Woods, Mountain Pass and Snowy Highlands. They run from 29 to 79 km, and the gaps between stations grow from zone to zone.
+- **Zone map:** Adventure (and the Zone button in the menu) opens a map with every zone, the stations reached, and the boss and their car. Pick a station there to start from.
+- **Boss race:** reaching station 8 ends the drive and opens a race against the zone's boss and four others. There is no traffic, police or fuel use. It can be raced again as often as you like without driving the zone again, also from the pause menu.
+- **Top 3 opens the next zone.** Beating the boss is optional, and wins their car in their own paint. If you already own that car, you get 30% of its price and the boss's paint in the Garage instead.
+- **Bosses:** MOSS (Terra 4x4), MARLIN (Muscle), HANA (Sport Bike), EMBER (GT Coupe), GRANITE (Kaido R) and AURORA (Rosso 88).
+- **Prize money:** $3,000, $1,800 or $1,000 for the top 3, times the zone's number. It is paid in full for a better place than before, and 25% otherwise.
+- **Stations in zones** pay $400 plus $100 x their number, times the zone's number, once only.
+- **Landmarks:** a windmill, a lighthouse, a pagoda, a giant maple, an observatory and ice crystals stand at the last stations. A start arch shows the zone's name, or the boss's.
+- **Grand Tour:** the 60-station road below is now the seventh stop on the map and opens after the last boss. Players who already reached stations on it keep them, and have it open from the start.
+
+### Changed: steering on phones
+- **Faster response:** the car follows tilt and touch about three times sooner, and straightens up just as fast when you level the phone.
+- **Same feel at every speed:** full tilt now asks for the grip the tyres have at that speed. Before, tilting too far at high speed spun the car. Sliding now comes from the Drift button.
+- **Steadier:** steering while braking hard, or while using nitro in a corner, no longer spins the car.
+- **Sensitivity for touch steering too:** Low, Medium and High, saved separately from tilt. Full tilt now takes 26°, 19° or 14° (it was 34°, 25° or 18°).
+- **Auto-accelerate is on by default** and hides the gas button. Turn it off in Settings. Anyone who already chose a setting keeps it.
+- **Fixed:** in portrait with tilt steering, the nitro button covered the speed.
+- Keyboard and controller steering are unchanged.
+
 ### New: Adventure mode (replaces Cruise)
-- **One fixed road:** the road is now the same on every drive, with 60 fuel stations over about 860 km. The first is 2.4 km from the start, and each gap is longer than the one before, up to 26 km.
+- **Fixed roads:** a road is the same on every drive. The first one (now the Grand Tour) has 60 fuel stations over about 860 km. The first is 2.4 km from the start, and each gap is longer than the one before, up to 26 km.
 - **Fuel:** the car burns fuel, and nitro burns it faster. The panel shows the fuel bar and the range left, with warnings when fuel is low. When the tank is empty the engine cuts out and the car rolls to a stop.
 - **Progress bar:** the top of the screen shows how far you are between the last station and the next one. The lighter part is how far your fuel will take you, and the red part is out of reach.
 - **Finding the station:** road signs 1 km and 500 m before it, then a simple sunset-coloured arrow at the top of the screen and another over the station.
 - **Stations:** driving past one instantly fills the tank and nitro and repairs the car, for free. There's no need to stop.
-- **Checkpoints:** reaching a new station pays $500 plus $100 × its number, once only, whichever car you drive. New drives start from the last station reached. "Start from" in the menu picks any earlier one, and replaces the region picker.
+- **Checkpoints:** reaching a new station pays $500 plus $100 × its number, once only, whichever car you drive. New drives start from the last station reached, or any earlier one you pick. This replaces the region picker.
 - **Out of fuel screen:** shows the drive's stats and how far the next station was. It also shows the next thing worth buying and how close you are to it, with a button to the Garage. In the phone app, watching an ad fills the tank and the drive continues. Otherwise restart from the last station.
 
 ### New: money, locked cars and paid upgrades
@@ -31,7 +51,7 @@ The game was called Sunset GP until 2026-12-18. Older entries below use that nam
 ### Changed: fuel stations
 - **New model:** pumps with hoses on islands, a canopy with a proper sign, a shop with windows, vending machines and a price sign at the entry. Nothing glows by day. The lights come on at night.
 - **Clear entry:** the price sign no longer stands in the lane to the pumps.
-- **Clear grounds:** city blocks, houses and lanterns no longer appear on top of a station.
+- **Clear grounds:** city blocks, houses, lanterns, rocks, trees and bushes no longer appear on a station's forecourt or in its entry lanes.
 - **Level ground:** the road and the ground around a station are now flat.
 
 ### New: ads in the phone app (AdMob)

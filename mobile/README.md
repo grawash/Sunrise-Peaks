@@ -10,7 +10,7 @@ The game itself is `../index.html`, the same file as the web version. This folde
 
 These also work in the web version on phones, so they're in `index.html` itself:
 
-- **Tilt steering.** Settings → Steering: Tilt / Touch, with three sensitivities. It's the default on touch devices and re-centres whenever a drive starts or resumes. If no tilt readings come in, it falls back to touch steering.
+- **Tilt steering.** Settings → Steering: Tilt / Touch, with three sensitivities each. Auto-accelerate is on by default and hides the gas button. It's the default on touch devices and re-centres whenever a drive starts or resumes. If no tilt readings come in, it falls back to touch steering.
 - **Auto-pause** when the app or tab goes to the background, which also silences the audio.
 
 Native settings already made:
@@ -26,7 +26,7 @@ Native settings already made:
 
 `ads.config.json` holds the ad unit IDs and the rules for when ads show. For now it uses **Google's test ads**, which are safe to tap.
 
-- **When ads show:** a full-screen ad sometimes appears when the player taps a button on a results screen (race results, Drive Over, Daily Run). The button does its job once the ad is closed. Ads never show during a drive.
+- **When ads show:** a full-screen ad sometimes appears when the player taps a button on a results screen (race results, Drive Over, Daily Run, and Zones after a boss race). Retrying a boss race never shows one. The button does its job once the ad is closed. Ads never show during a drive.
 - **Rewarded ad:** when the tank runs out in Adventure, the player can choose to watch an ad for a full tank. There is no limit on how often. It also resets the timer for full-screen ads.
 - **How often (full-screen ads):** not in the first 3 minutes after launch, at least 3 minutes apart, and only after 2 or more results screens. Change this under `rules`.
 - **Consent:** on launch the app asks Google's consent tool whether the player needs a consent form (EU/UK and some US states) and shows it if so. Where the law requires a way to change that choice later, an **AD PRIVACY** button appears in Settings. On iPhones the app then shows Apple's tracking prompt.

@@ -41,7 +41,7 @@ window.SGP_APP=1;window.SGP_SHARE_URL=${JSON.stringify(SHARE_URL)};
  function adBreak(cont){breaks++;var now=Date.now();
   if(!ready||showing||now-t0<R.firstAfterSec*1000||(last&&now-last<R.minGapSec*1000)||breaks<R.minBreaks)return false;
   showing=true;ready=false;pend=cont;if(window.SGP_audio)window.SGP_audio(false);M.showInterstitial().catch(done);return true}
- var BTN={again:1,tomenu:1,sagain:1,sclose:1,dagain:1,dclose:1};
+ var BTN={again:1,tomenu:1,sagain:1,sclose:1,dagain:1,dclose:1,zeMap:1};   // not the boss race retry: that stays instant
  document.addEventListener('click',function(e){if(pass||!e.isTrusted)return;var b=e.target&&e.target.closest&&e.target.closest('button');
   if(!b||!BTN[b.id]||(b.id==='again'||b.id==='tomenu')&&b.textContent.indexOf('LOBBY')>=0)return;
   if(adBreak(function(){pass=true;try{b.click()}finally{pass=false}})){e.stopImmediatePropagation();e.preventDefault()}},true);
