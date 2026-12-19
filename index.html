@@ -449,7 +449,8 @@ body.advhud #combo{top:104px}body.advhud #crace{top:96px}body.advhud #toast{top:
 #combo{top:6%;font-family:var(--sport)}#combo .cm{color:var(--gold);font-size:58px;line-height:1;text-shadow:0 3px 0 #301b37,0 5px 16px #11172e}
 #combo .cp{font:italic 800 25px/1.2 var(--sport);letter-spacing:.01em}#combo .cl{font:italic 800 20px/1 var(--sport);letter-spacing:.05em}
 #combo .cb i{background:var(--speed)}
-#fps{font:800 11px/1.15 var(--text);padding:6px 10px;letter-spacing:.1em;border-radius:4px;background:#080f25da}
+#fps{white-space:pre;font:800 11px/1.3 var(--text);padding:6px 10px;letter-spacing:.1em;border-radius:4px;background:#080f25da}
+#fps.det{bottom:auto;top:172px;font-size:9px;padding:5px 8px;background:#080f25a8} /* phones: clear of the buttons */
 @media(max-height:760px){
  body:not(.touchui) #gauge{transform:scale(.83)}#tl,#ch{transform:scale(.86)}
 }
@@ -1337,8 +1338,8 @@ body.usePad #pause:not(.set) #padPause{display:block;margin:14px auto 0;color:va
 <div id="pause" class="ov hidden"><h1>PAUSED</h1><div class="tag" id="ptag">PRESS P TO RESUME</div>
   <div id="pcar"><div class="sl">CHANGE CAR</div><div class="wx" id="pvehs" style="flex-wrap:wrap;justify-content:center;max-width:720px;margin:12px auto 26px"><button data-v="gt">GT COUPE</button><button data-v="muscle">MUSCLE</button><button data-v="wedge">ROSSO 88</button><button data-v="hatch">HOT HATCH</button><button data-v="sedan">KAIDO R</button><button data-v="rally">TERRA 4X4</button><button data-v="bike">BIKE</button></div></div>
   <div id="pmain"><button class="btn" id="presume">RESUME</button><button class="btn alt" id="pphoto"><svg><use href="#i-shutter"/></svg>PHOTO MODE<kbd>F</kbd></button><button class="btn alt" id="prace" hidden>RESTART RACE</button><button class="btn alt" id="pseto">SETTINGS</button><button class="btn alt" id="pmenu">MAIN MENU</button></div><div id="padPause">D-pad to move &nbsp; · &nbsp; A / × to select &nbsp; · &nbsp; B / ○ to return</div>
-  <div id="psp"><div class="sl">GRAPHICS</div><div class="wx" id="gfx"><button data-g="quality">QUALITY</button><button data-g="perf">PERFORMANCE</button></div>
-    <div class="sd" id="gfxd"></div><div class="sl" style="margin-top:14px">FPS COUNTER</div><div class="wx" id="fpsw"><button data-f="0">OFF</button><button data-f="1">ON</button></div><div class="tonly"><div class="sl" style="margin-top:14px">AUTO-ACCELERATE</div><div class="wx" id="agw" style="justify-content:center"><button data-a="0">OFF</button><button data-a="1">ON</button></div><div class="sl" style="margin-top:14px">STEERING</div><div class="wx" id="stw" style="justify-content:center"><button data-s="tilt">TILT</button><button data-s="touch">TOUCH</button></div><div id="tsensw"><div class="sl" id="tsensl" style="margin-top:14px">TILT SENSITIVITY</div><div class="wx" id="tsw" style="justify-content:center"><button data-t="0">LOW</button><button data-t="1">MEDIUM</button><button data-t="2">HIGH</button></div></div></div><div class="sl" style="margin-top:14px">MUSIC</div><div class="wx" id="musw"><button data-u="0">OFF</button><button data-u="0.35">LOW</button><button data-u="0.7">MEDIUM</button><button data-u="1">HIGH</button></div>
+  <div id="psp"><div class="sl">GRAPHICS</div><div class="wx" id="gfx"><button data-g="auto">AUTO</button><button data-g="low">LOW</button><button data-g="medium">MEDIUM</button><button data-g="high">HIGH</button><button data-g="ultra">ULTRA</button></div>
+    <div class="sd" id="gfxd"></div><div class="sl" style="margin-top:14px">FPS COUNTER</div><div class="wx" id="fpsw"><button data-f="0">OFF</button><button data-f="1">ON</button><button data-f="2">DETAILS</button></div><div class="tonly"><div class="sl" style="margin-top:14px">AUTO-ACCELERATE</div><div class="wx" id="agw" style="justify-content:center"><button data-a="0">OFF</button><button data-a="1">ON</button></div><div class="sl" style="margin-top:14px">STEERING</div><div class="wx" id="stw" style="justify-content:center"><button data-s="tilt">TILT</button><button data-s="touch">TOUCH</button></div><div id="tsensw"><div class="sl" id="tsensl" style="margin-top:14px">TILT SENSITIVITY</div><div class="wx" id="tsw" style="justify-content:center"><button data-t="0">LOW</button><button data-t="1">MEDIUM</button><button data-t="2">HIGH</button></div></div></div><div class="sl" style="margin-top:14px">MUSIC</div><div class="wx" id="musw"><button data-u="0">OFF</button><button data-u="0.35">LOW</button><button data-u="0.7">MEDIUM</button><button data-u="1">HIGH</button></div>
     <div id="radio"><button id="prevSong" aria-label="Previous song">‹</button><div><span id="songNo"></span><b id="songName"></b></div><button id="nextSong" aria-label="Next song">›</button></div>
     <button class="btn alt" id="adpriv" style="margin:18px 0 0">AD PRIVACY</button>
     <button class="btn alt" id="pback" style="margin:26px 0 0">BACK</button></div></div>
@@ -5321,17 +5322,26 @@ for(int i=0;i<8;i++){if(i>=uLampN)break;vec3 ld=uLampP[i]-geometryPosition;float
   lampL.color=uLampC[i]*(lw*lw*smoothstep(.15,.72,dot(-ld,uLampD))/(1.+.045*l2));
   RE_Direct(lampL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
 `;
-const renderer=new THREE.WebGLRenderer({powerPreference:'high-performance'});
+// Soft shadows read the shadow map 25 times per lit pixel. uShLite swaps that for one filtered sample (4 reads) on the lower
+// graphics levels. It is a uniform, not a define, so changing level mid-drive never recompiles a shader.
+{const a='vec2 texelSize = vec2( 1.0 ) / shadowMapSize;\n\t\t\tfloat dx = texelSize.x;',k='shadowmap_pars_fragment',c=THREE.ShaderChunk[k],i=c.indexOf(a),j=c.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',i);
+ if(i>0&&j>0)THREE.ShaderChunk[k]='uniform int uShLite;\n'+c.slice(0,i)+`if(uShLite>0){vec2 sp=shadowCoord.xy*shadowMapSize-.5,sf=fract(sp),st=1./shadowMapSize,su=(floor(sp)+.5)*st;
+  shadow=mix(mix(texture2DCompare(shadowMap,su,shadowCoord.z),texture2DCompare(shadowMap,su+vec2(st.x,0.),shadowCoord.z),sf.x),
+   mix(texture2DCompare(shadowMap,su+vec2(0.,st.y),shadowCoord.z),texture2DCompare(shadowMap,su+st,shadowCoord.z),sf.x),sf.y);}else{
+   `+c.slice(i,j)+'}\n\t\t'+c.slice(j)}
+const renderer=new THREE.WebGLRenderer({powerPreference:'high-performance'});renderer.info.autoReset=false;
 let PR=Math.min(devicePixelRatio,1.5);
 renderer.setPixelRatio(PR);renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
-const RACE_LAMPS=[],LAMP_P=new Float32Array(24),LAMP_C=new Float32Array(24),LAMP_D=new Float32Array(3),LAMP_SEL=[],LAMP_LOC=new WeakMap();let LAMP_N=0;
+const RACE_LAMPS=[],LAMP_P=new Float32Array(24),LAMP_C=new Float32Array(24),LAMP_D=new Float32Array(3),LAMP_SEL=[],LAMP_LOC=new WeakMap();let LAMP_N=0,SH_LITE=0;
 for(let i=0;i<9;i++)LAMP_SEL.push({d:0,p:null});
 function pushLampUniforms(){const gl=renderer.getContext(),st=renderer.state;
-  for(const pr of renderer.info.programs){let L=LAMP_LOC.get(pr);if(L===undefined){const p=pr.program,n=gl.getUniformLocation(p,'uLampN');L=n?{n,p:gl.getUniformLocation(p,'uLampP'),c:gl.getUniformLocation(p,'uLampC'),d:gl.getUniformLocation(p,'uLampD')}:null;LAMP_LOC.set(pr,L)}
-    if(!L)continue;st.useProgram(pr.program);gl.uniform1i(L.n,LAMP_N);if(LAMP_N){gl.uniform3fv(L.p,LAMP_P);gl.uniform3fv(L.c,LAMP_C);gl.uniform3fv(L.d,LAMP_D)}}}
+  for(const pr of renderer.info.programs){let L=LAMP_LOC.get(pr);if(L===undefined){const p=pr.program,n=gl.getUniformLocation(p,'uLampN'),s=gl.getUniformLocation(p,'uShLite');L=n||s?{n,s,nv:0,sv:0,p:gl.getUniformLocation(p,'uLampP'),c:gl.getUniformLocation(p,'uLampC'),d:gl.getUniformLocation(p,'uLampD')}:null;LAMP_LOC.set(pr,L)}
+    if(!L||!LAMP_N&&!L.nv&&L.sv===SH_LITE)continue;st.useProgram(pr.program);   // by day nothing changes, so nothing is sent
+    if(L.s&&L.sv!==SH_LITE)gl.uniform1i(L.s,SH_LITE);L.sv=SH_LITE;
+    if(!L.n||!LAMP_N&&!L.nv)continue;gl.uniform1i(L.n,L.nv=LAMP_N);if(LAMP_N){gl.uniform3fv(L.p,LAMP_P);gl.uniform3fv(L.c,LAMP_C);gl.uniform3fv(L.d,LAMP_D)}}}
 const ANISO=renderer.capabilities.getMaxAnisotropy();
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.4,6000);
@@ -6093,8 +6103,10 @@ function makeCar(color,opt={}){
   const flameM=flameMat(),flames=G.exh.map(e=>{const f=new THREE.Mesh(WG.flame,flameM);f.position.set(...e);f.visible=false;body.add(f);return f});
   const wheels=[];
   for(const [x,z,r,wd] of G.wheels){const s=Math.sign(x),w=WG.S[s],R=.37*r;
-    const piv=new THREE.Group();piv.position.set(x,R,z);car.add(piv);const hub=new THREE.Group();hub.scale.set(wd,r,r);piv.add(hub);add(w.disc,discM,0,0,0,hub);add(w.caliper,caliperM,0,0,0,hub);
-    const spin=new THREE.Group();hub.add(spin);add(WG.tire,tireM,0,0,0,spin);add(w[G.rim],rimM,0,0,0,spin);add(w.barrel,barrelM,0,0,0,spin);wheels.push({piv,spin,front:z>0,r:R})}
+    const piv=new THREE.Group();piv.position.set(x,R,z);car.add(piv);const hub=new THREE.Group();hub.scale.set(wd,r,r);piv.add(hub);const small=[add(w.disc,discM,0,0,0,hub),add(w.caliper,caliperM,0,0,0,hub)];
+    const spin=new THREE.Group();hub.add(spin);add(WG.tire,tireM,0,0,0,spin);const rim=add(w[G.rim],rimM,0,0,0,spin);small.push(add(w.barrel,barrelM,0,0,0,spin));
+    for(const e of[rim,...small])e.castShadow=false;   // the tyre's shadow covers theirs
+    wheels.push({piv,spin,front:z>0,r:R,rim,small})}
   scene.add(car);return{car,body,wheels,tailM,flames,spoiler,bodyMesh,heads,spot,spoilerPos:G.spoilerPos,kind:o.model}}
 // sport bike with rider; lean happens on `body`, wheelies on `tilt` (pivot at the rear contact patch)
 const BG=(()=>{
@@ -7029,13 +7041,13 @@ window.SGP_back=()=>{
   setPause(true);return true};$('pmenu').onclick=()=>{if(NET.inGame)NET.exitGame();else goMenu()};
 function showSettings(v){$('pause').querySelector('h1').textContent=v?'SETTINGS':'PAUSED';$('pause').classList.toggle('set',v);$('ptag').textContent=v?'SETTINGS':TOUCHUI?'TAP RESUME TO CONTINUE':'PRESS P TO RESUME'}
 $('prace').onclick=()=>startBoss(ADV.zone);$('pseto').onclick=()=>showSettings(true);$('pback').onclick=()=>{if(state==='menu'){setPause(false);$('prefBtn').focus()}else showSettings(false)};
-document.querySelectorAll('#gfx button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.g!==GFX)applyGfx(b.dataset.g)});
-let fpsOn=localStorage.getItem('sgp_fps')==='1';const syncFps=()=>{$('fps').style.display=fpsOn?'block':'none';document.querySelectorAll('#fpsw button').forEach(b=>b.classList.toggle('on',(b.dataset.f==='1')===fpsOn))};
+document.querySelectorAll('#gfx button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.g!==GFX||GFX==='auto')pickGfx(b.dataset.g)});
+let fpsOn=+localStorage.getItem('sgp_fps')||0;const syncFps=()=>{$('fps').style.display=fpsOn?'block':'none';$('fps').classList.toggle('det',fpsOn>1&&TOUCHUI);document.querySelectorAll('#fpsw button').forEach(b=>b.classList.toggle('on',+b.dataset.f===fpsOn))};
 const syncMus=()=>document.querySelectorAll('#musw button').forEach(b=>b.classList.toggle('on',+b.dataset.u===MUSV));
 document.querySelectorAll('#musw button').forEach(b=>b.onclick=e=>{e.stopPropagation();MUSV=+b.dataset.u;try{localStorage.setItem('sgp_mus',MUSV)}catch(_){}syncMus()});syncMus();
 // audio may only start after a user gesture: the first click or key anywhere starts the engine idle + menu music
 for(const ev of['pointerdown','keydown'])addEventListener(ev,()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume()},{capture:true,once:true});
-document.querySelectorAll('#fpsw button').forEach(b=>b.onclick=e=>{e.stopPropagation();fpsOn=b.dataset.f==='1';try{localStorage.setItem('sgp_fps',fpsOn?'1':'0')}catch(_){}syncFps()});syncFps();
+document.querySelectorAll('#fpsw button').forEach(b=>b.onclick=e=>{e.stopPropagation();fpsOn=+b.dataset.f;try{localStorage.setItem('sgp_fps',fpsOn)}catch(_){}syncFps()});syncFps();
 document.querySelectorAll('#wx button').forEach(b=>b.onclick=e=>{e.stopPropagation();applyWeather(b.dataset.w)});
 document.querySelectorAll('#vehs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===VK);b.onclick=e=>{e.stopPropagation();if(!owned(b.dataset.v)){setTimeout(()=>garage.open(b.dataset.v));return}if(b.dataset.v!==VK)setVehicle(b.dataset.v)}});
 document.querySelectorAll('#pvehs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===VK);b.onclick=e=>{e.stopPropagation();swapCar(b.dataset.v)}});
@@ -7808,34 +7820,111 @@ if(photoLook>.5){
 c+=(hs(vUv*vec2(1717.,1313.)+fract(time))-.5)*.014;
 gl_FragColor=vec4(c,1.);}`});
 composer.addPass(finalPass);
-// graphics modes. QUALITY = the full pipeline. PERFORMANCE keeps the same look but: renders at 1x pixel ratio, 2x MSAA,
-// quarter-res bloom, tone mapping fused into the final pass (one less full-screen pass), single-tap final pass when there's no
-// motion blur, a 1024 shadow map, a tighter shadow area (same sharpness) and 60% of the grass.
+// Graphics levels. Ultra is the full pipeline; the rest keep the same look and spend less on it:
+//   pr   pixel ratio        aa   MSAA samples         bl  glow resolution     fused  tone mapping inside the final pass
+//   sh   shadow map size    se   shadow area (m; sd: how far towards the sun things still cast, 0 = all)      lite  4-read shadows    view   how far scenery is built (m)   gr  grass
+//   lod  distance (m) where other cars lose their brake discs, then (x2.2) their rims: a third of all draw calls in traffic
+const LV=[
+ {id:'low',   pr:1,   aa:2,bl:.4, fused:1,sh:1024,se:48,sd:130,lite:1,lod:28,view:560,gr:.4},
+ {id:'medium',pr:1.25,aa:2,bl:.5, fused:1,sh:1024,se:65,sd:180,lite:1,lod:40,view:690,gr:.6},
+ {id:'high',  pr:1.25,aa:4,bl:.75,fused:1,sh:2048,se:90,sd:0,lite:0,lod:75,view:820,gr:1},
+ {id:'ultra', pr:1.5, aa:4,bl:1,  fused:0,sh:2048,se:90,sd:0,lite:0,lod:110,view:820,gr:1}];
 const bloomSetSize=bloom.setSize.bind(bloom);let bloomF=1;bloom.setSize=(w,h)=>bloomSetSize(Math.max(2,Math.round(w*bloomF)),Math.max(2,Math.round(h*bloomF)));
-let GFX=localStorage.getItem('sgp_gfx')==='perf'?'perf':'quality';
-const GFXD={quality:'Full resolution, sharper shadows and 4× anti-aliasing.',perf:'Lower resolution and lighter effects for smoother driving.'};
-function applyGfx(m){GFX=m;try{localStorage.setItem('sgp_gfx',m)}catch(_){}const pf=m==='perf';
-  PR=pf?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,1.5);bloomF=pf?.5:1;if(DYN){DYN.slow=DYN.good=0;DYN.failT=-1e9}renderer.setPixelRatio(PR);
-  for(const t of[composer.renderTarget1,composer.renderTarget2]){t.samples=pf?2:4;t.dispose()}
-  outPass.enabled=!pf;const fm=finalPass.material;if(pf)fm.defines.FUSED='';else delete fm.defines.FUSED;fm.needsUpdate=true;
-  const sz=pf?1024:2048;if(sun.shadow.mapSize.x!==sz){sun.shadow.mapSize.set(sz,sz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-  const se=pf?65:90;Object.assign(sun.shadow.camera,{left:-se,right:se,top:se,bottom:-se});sun.shadow.camera.updateProjectionMatrix();
-  for(const G of[GRASS,FLOWERS])if(G)for(const t of G.userData.tiles)t.count=pf?Math.round(t.userData.n*.6):t.userData.n;
-  composer.setPixelRatio(PR);onResize();
-  document.querySelectorAll('#gfx button').forEach(b=>b.classList.toggle('on',b.dataset.g===m));const d=document.getElementById('gfxd');if(d)d.textContent=GFXD[m]}
-// Phones: when the frame rate drops during a drive, render at a lower resolution until it recovers.
-var DYN={slow:0,good:0,failAt:0,failT:-1e9};
-function prMax(){return GFX==='perf'?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,1.5)}
-function setPR(v){PR=v;renderer.setPixelRatio(PR);composer.setPixelRatio(PR);onResize()}
-function dynRes(fps,now){
-  if(!TOUCHUI||photo?.active||pauseUI||document.hidden||(state!=='race'&&state!=='cruise')){DYN.slow=DYN.good=0;return}
-  const max=prMax(),min=Math.min(.7,max);
-  if(fps<48){DYN.good=0;if(++DYN.slow>=3&&PR>min+.01){DYN.failAt=PR;DYN.failT=now;setPR(Math.max(min,PR-.15));DYN.slow=0}}
-  else if(fps>57){DYN.slow=0;if(++DYN.good>=16&&PR<max-.01){const up=Math.min(max,PR+.1);if(now-DYN.failT>45000||up<DYN.failAt-.01)setPR(up);DYN.good=0}}
-  else DYN.slow=DYN.good=0}
+// GFX is the setting (auto or a level); QL the level in use.
+let GFX='auto',QL=3,SUBN=1;
+const GFXD={auto:'Finds the best look this device can run smoothly, and adjusts while you drive.',low:'Shorter view, light shadows and glow. For older phones.',medium:'Lighter shadows and glow, slightly shorter view.',high:'Full view and soft shadows.',ultra:'Everything on, at the highest resolution.'};
+function setLevel(q,pr){const L=LV[q];QL=q;PR=Math.min(devicePixelRatio,pr||L.pr);bloomF=L.bl;SH_LITE=L.lite;
+  for(const t of[composer.renderTarget1,composer.renderTarget2])if(t.samples!==L.aa){t.samples=L.aa;t.dispose()}
+  const fm=finalPass.material;if(outPass.enabled===!!L.fused||('FUSED' in fm.defines)!==!!L.fused){outPass.enabled=!L.fused;if(L.fused)fm.defines.FUSED='';else delete fm.defines.FUSED;fm.needsUpdate=true}
+  if(sun.shadow.mapSize.x!==L.sh){sun.shadow.mapSize.set(L.sh,L.sh);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+  const se=L.se,nr=L.sd?400-L.sd:10,fr=L.sd?400+L.sd:800;Object.assign(sun.shadow.camera,{left:-se,right:se,top:se,bottom:-se,near:nr,far:fr});sun.shadow.bias=-.0004*790/(fr-nr);sun.shadow.camera.updateProjectionMatrix();
+  for(const G of[GRASS,FLOWERS])if(G)for(const t of G.userData.tiles)t.count=Math.round(t.userData.n*L.gr);
+  renderer.setPixelRatio(PR);composer.setPixelRatio(PR);onResize()}
+// ---- automatic quality -------------------------------------------------------------------------------------------------
+// 1. The first frame of the first drive is drawn a few times and timed, which picks a starting step.
+// 2. While driving, one-second windows of frame times move it. Too slow: give up effects and view distance first, resolution
+//    last, and put the resolution back if lowering it didn't help. Smooth for a while: try one step up, and remember failures.
+// 3. If Low at normal resolution still can't hold about 50 fps, frames are paced evenly (45, 40 or 30 fps, whatever divides the screen's
+//    refresh rate), and the time that frees is spent on better quality again. Only if 30 fps is out of reach too, resolution goes to 85%.
+// The result is remembered per graphics chip. A fixed level in Settings keeps its look; only the pacing can still apply.
+const STEPS=[[0,.85],[0,1],[0,1.25],[1,1.25],[2,1.25],[3,1.5]];   // [level, pixel ratio], slowest device first
+const QA=(()=>{
+  const KEY='sgp_auto',RATES=[240,180,165,144,120,100,90,75,60].map(h=>1000/h);
+  let gpu='';try{const gl=renderer.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');gpu=String(gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER))}catch(_){}
+  // i: step in use · k: draw every k-th screen refresh (0 = all) · V: refresh interval, ms · t: speed test result, ms
+  const A={i:5,k:0,V:1000/60,t:0,tested:false,noRes:false,fails:{},block:{},climbT:-1e9,climbI:-1,probe:null,slow:0,good:0,skip:3,drive:0,m:0,worst:0,cpu:0,calls:0,tri:0};
+  let dts=[],raws=[],winT=0,raf=0,saved=null;
+  const read=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.v===1&&s.gpu===gpu&&STEPS[s.i]?s:null}catch(_){return null}};
+  const save=()=>{if(GFX!=='auto'||A.drive>360)return;   // late in a session the phone may just be hot: don't remember that
+    try{localStorage.setItem(KEY,JSON.stringify({v:1,gpu,i:A.i,ms:A.k*A.V,t:A.t,noRes:A.noRes,fails:A.fails}))}catch(_){}};
+  const set=()=>{if(GFX==='auto')setLevel(...STEPS[A.i]);else setLevel(LV.findIndex(l=>l.id===GFX));A.skip=2;A.slow=A.good=0};
+  const driving=()=>(state==='cruise'||state==='race'||state==='countdown')&&!paused&&!pauseUI&&!document.hidden&&!photo.active&&!garage.active;
+  const top=()=>Math.max(2,Math.round(33.4/A.V)),pace=m=>{const V=A.V;   // the smallest even pace this device can keep, 30 fps at the lowest
+    for(let n=Math.max(A.k+1,Math.ceil(20.9/V));n<=top();n++)if(n*V>=m*1.03||n===top()){A.k=n;A.skip=2;save();return}};
+  const down=(m,now,lim)=>{A.slow=A.good=0;
+    if(GFX==='auto'){
+      if(A.i===A.climbI&&now-A.climbT<12e4){const f=A.fails[A.i]=(A.fails[A.i]||0)+1;A.block[A.i]=now+9e4*3**(f-1);A.climbI=-1;A.i--;set();save();return}
+      if(A.i>2||!A.noRes&&(A.i===2||A.i===1&&A.k>=top())){A.block[A.i]=now+6e4;
+        if(A.i<=2){A.probe={i:A.i,m};A.i--}else A.i=Math.max(2,A.i-(m>lim*1.7?2:1));
+        set();save();return}}
+    pace(m)};
+  const up=now=>{const n=A.i+1;A.good=0;if(n>=STEPS.length||(A.fails[n]||0)>=3||now<(A.block[n]||0))return;A.i=A.climbI=n;A.climbT=now;set();save()};
+  // m: typical frame time of the last second, hitches left out
+  const step=(m,now)=>{const lim=A.k?A.k*A.V*1.1:Math.max(20.8,A.V*1.2),p=A.probe;
+    if(p){A.probe=null;if(m>lim&&m>p.m*.93){A.noRes=true;A.i=p.i;set();pace(m);return}}
+    if(m>lim){A.good=0;if(++A.slow>=2||m>lim*1.6)down(m,now,lim)}
+    else{A.slow=0;if(m>(A.k?A.k*A.V*1.05:Math.max(17.5,A.V*1.1)))A.good=0;else if(++A.good>=15&&GFX==='auto')up(now)}};
+  function window1(now){
+    if(raws.length>20){raws.sort((a,b)=>a-b);const r=raws[raws.length>>2];for(const v of RATES)if(Math.abs(r-v)<v*.04&&v<A.V)A.V=v}raws=[];
+    if(dts.length<5)return;dts.sort((a,b)=>a-b);const n=Math.ceil(dts.length*.88);let m=0;for(let j=0;j<n;j++)m+=dts[j];A.m=m/n;A.worst=dts[dts.length-1];
+    if(A.skip>0){A.skip--;return}A.drive++;step(A.m,now)}
+  return{A,step,set,
+    // called every screen refresh; true = sit this one out
+    hold(now){const d=now-raf;raf=now;if(d>0&&d<200)raws.push(d);const on=driving();
+      if(on&&A.k&&now-last<(A.k-.5)*A.V)return true;
+      if(on){if(now-last<400)dts.push(now-last)}else if(dts.length){dts=[];A.skip=Math.max(A.skip,2)}
+      if(now-winT>1000){winT=now;window1(now);dts=[]}
+      return false},
+    cpu(ms){A.cpu+=(ms-A.cpu)*.1;A.calls=renderer.info.render.calls;A.tri=renderer.info.render.triangles},
+    // time one frame of the real scene at High, and choose where to start
+    test(){if(A.tested||state==='menu'||GFX!=='auto')return;A.tested=true;
+      const gl=renderer.getContext(),px=new Uint8Array(4);setLevel(2);pushLampUniforms();let t=1e9;
+      for(let n=0;n<4;n++){const t0=performance.now();composer.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(n)t=Math.min(t,performance.now()-t0);if(n===2&&t>120)break}   // the first one compiles shaders
+      A.t=t;const s=saved;saved=null;
+      if(s&&t>s.t*.7){A.i=s.i;A.k=Math.round(s.ms/A.V);A.noRes=!!s.noRes;A.fails=s.fails||{}}
+      else{A.i=t<11?5:t<18?4:t<28?3:t<45?2:1;A.k=t>60?Math.round(33.4/A.V):0;A.noRes=false;A.fails={};save()}
+      set();pushLampUniforms();A.skip=3;renderer.info.reset()},
+    pick(m){GFX=m;try{localStorage.setItem('sgp_gfx',m);if(m==='auto')localStorage.removeItem(KEY)}catch(_){}
+      Object.assign(A,{k:0,tested:false,noRes:false,fails:{},block:{},climbI:-1,probe:null});saved=null;set();QA.ui()},
+    ui(){document.querySelectorAll('#gfx button').forEach(b=>b.classList.toggle('on',b.dataset.g===GFX));const d=$('gfxd');if(d)d.textContent=GFXD[GFX]},
+    start(){const g=localStorage.getItem('sgp_gfx');GFX=GFXD[g]?g:g==='perf'&&!TOUCHUI?'medium':'auto';saved=read();A.i=saved?saved.i:TOUCHUI?4:5;set();QA.ui()},
+    text(fps){const hz=n=>Math.round(1000/n),c=renderer.domElement;
+      let s=Math.round(fps)+' FPS'+(A.k&&state!=='menu'?' · PACED AT '+hz(A.k*A.V):'')+' · '+(GFX==='auto'?'AUTO ':'')+LV[QL].id.toUpperCase();
+      if(fpsOn>1)s+=`\nFRAME ${A.m.toFixed(1)} MS · WORST ${Math.round(A.worst)} · GAME CODE ${A.cpu.toFixed(1)}\n${c.width}×${c.height} · ${A.calls} DRAWS · ${Math.round(A.tri/1000)}K TRIANGLES\nTEST ${A.t?Math.round(A.t)+' MS':'–'} · SCREEN ${hz(A.V)} HZ · ${gpu.replace(/ANGLE \(|\)$|Direct3D.*/g,'').slice(0,48)}`;
+      return s}}})();
+const pickGfx=m=>QA.pick(m);
 function onResize(){if(photo?.active){photo.resize();return}camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)}
-applyGfx(GFX);
+QA.start();
 addEventListener('resize',onResize);
+
+// Other cars: wheel internals are dropped once they are a pixel or two wide, whole cars once the haze hides them. Distant
+// traffic is drawn as one merged mesh (plus its lights) instead of some 18 separate parts.
+const farCarMat=new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.34,metalness:.36});
+function farCar(v){const parts=[],g=new THREE.Group(),m=new THREE.Matrix4(),inv=new THREE.Matrix4(),c=new THREE.Color();v.car.updateWorldMatrix(true,true);inv.copy(v.car.matrixWorld).invert();
+  const shown=o=>{for(;o&&o!==v.car;o=o.parent)if(!o.visible&&o!==v.body)return false;return true};
+  v.car.traverse(o=>{if(!o.isMesh||!shown(o)||o.parent===v.car||o.material.transparent||v.wheels.some(w=>w.small&&w.small.includes(o)))return;m.multiplyMatrices(inv,o.matrixWorld);
+    if(o.material===v.tailM||v.heads.includes(o.material)){const l=new THREE.Mesh(o.geometry,o.material);l.matrixAutoUpdate=false;l.matrix.copy(m);g.add(l);return}
+    const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),n=q.attributes.position.count,src=o.material.vertexColors&&q.attributes.color,col=new Float32Array(n*3);
+    for(let i=0;i<n;i++){if(o.material.map)c.setHex(0x1b1a20);else c.copy(o.material.color);if(src){c.r*=src.getX(i);c.g*=src.getY(i);c.b*=src.getZ(i)}col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+    const e=new THREE.BufferGeometry();e.setAttribute('position',q.attributes.position);e.setAttribute('normal',q.attributes.normal);e.setAttribute('color',new THREE.BufferAttribute(col,3));parts.push(e.applyMatrix4(m))});
+  const body=new THREE.Mesh(mergeGeometries(parts),farCarMat);body.castShadow=body.receiveShadow=true;g.add(body);g.visible=false;v.car.add(g);return g}
+function carLOD(v,c,near,far,merge){if(!v.wheels||!v.car.visible)return;const p=v.car.position,d=Math.hypot(p.x-c.x,p.y-c.y,p.z-c.z),on=d>=far?0:merge&&d>near*2.2?1:2;
+  if(v.lodOn!==on){if(on===1&&!v.lodFar)v.lodFar=farCar(v);v.lodOn=on;v.body.visible=on>1;for(const w of v.wheels)w.piv.visible=on>1;if(v.lodFar)v.lodFar.visible=on===1}
+  const k=d<near?2:d<near*2.2?1:0;if(v.lodK!==k){v.lodK=k;for(const w of v.wheels)if(w.small){w.rim.visible=k>0;for(const e of w.small)e.visible=k>1}}}
+scene.onBeforeRender=(r,s,cam)=>{const c=cam.position,n=LV[QL].lod*.6/Math.tan(cam.fov*Math.PI/360);
+  if(mode==='cruise'){const f=VIEW+60+(camMode===3?ISO_R:0);for(const t of TRAF)carLOD(t,c,n,f,true);for(const t of PACK)carLOD(t,c,n,f);for(const t of COPS)carLOD(t,c,n,f);carLOD(RIV,c,n,f)}
+  else for(const t of AIS)carLOD(t,c,n,1e9);
+  if(NET.inGame)for(const t of NET.remotes.values())carLOD(t,c,n,1e9)};
 
 // ================= camera =================
 let freeCam=null;
@@ -7880,12 +7969,13 @@ let mode='race';
 const raceGroup=new THREE.Group(),cruiseGroup=new THREE.Group();
 {const keep=new Set([sky,sun,sun.target,hemi,rainLines,points,skids,P.car]);
  for(const o of[...scene.children])if(!keep.has(o)&&!(o.isPoints&&o.material===motes))raceGroup.add(o);
- scene.add(raceGroup,cruiseGroup);cruiseGroup.visible=false}
+ scene.add(raceGroup,cruiseGroup);cruiseGroup.visible=false;
+ for(const g of[raceGroup,cruiseGroup]){const up=g.updateMatrixWorld;g.updateMatrixWorld=function(f){if(this.visible)up.call(this,f)}}}   // skip the thousands of objects of the world that isn't shown
 const tunL=new THREE.PointLight(0xffc27a,0,45,1.5);scene.add(tunL);
-function applyFog(){const f=W.fogR,c=mode==='cruise';scene.fog.near=c?Math.min(f[0],120):f[0];scene.fog.far=c?Math.min(f[1],880):f[1]}
+function applyFog(){const f=W.fogR,c=mode==='cruise';scene.fog.near=c?Math.min(f[0],120*VIEW/CRAD):f[0];scene.fog.far=c?Math.min(f[1],880-(CRAD-VIEW)*1.17):f[1]}
 function setMode(m){mode=m;raceGroup.visible=m==='race';cruiseGroup.visible=m==='cruise';applyFog()}
 
-const DS=2,RO=34,RCN=50,CH=160,CS=32,CST=CH/CS,CRAD=820;
+const DS=2,RO=34,RCN=50,CH=160,CS=32,CST=CH/CS,CRAD=820;let VIEW=CRAD;   // CRAD: the longest view distance; VIEW: the current one (graphics level)
 let RS=[],RB=0,nXY=0,nY=0,nS=0,nF=0,nM=0,nextRC=0,PH=[0,0,0,0],WO=[0,0],WSEED=1,biasH=0,NQd=0;
 const CR={t:0,eyes:0,tf:0,spawnT:1,loc:'',vil:false,vname:'',ww:0,fw:0,cw:0,jw:0,mw:0,zone:0,onPad:false,padWas:false,svcI:0,svcT:0};
 let ZOFF=0,stScan=0,nextSt=600,GS=null,ZSH=0;const STN=[],ZW={s:1,w:0,f:0,c:0,j:0,m:0};
@@ -8720,18 +8810,21 @@ const riviera=(()=>{
     [mergeGeometries([canopy(3.75,1.79,3.25,-.3,6.15,0),canopy(2.48,1.36,2.45,-2.25,5.4,-.55),canopy(2.7,1.35,2.7,1.4,5.6,.7)]),0x497536,[.46,1.31]]])
  }
 })();
-function buildTerrain(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max(RB,zIdx(z0-200)),hi=Math.min(nM-1,zIdx(z0+CH+200));
+// One tile of scenery is a lot of work (10 ms on a PC, far more on a budget phone), so it is built in slices across frames:
+// every yield is a point where the streamer may stop until the next frame. Nothing is shared or visible until the last line.
+function buildTerrain(cx,cz){for(const _ of terrainJob(cx,cz));}
+function*terrainJob(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max(RB,zIdx(z0-200)),hi=Math.min(nM-1,zIdx(z0+CH+200));
   let road=hi-lo>3;if(road){nearestIn(x0+CH/2,z0+CH/2,lo,hi);if(NQd>330*330)road=false}
   const paving=new Uint8Array(n1*n1);
   const HB=new Float32Array(nb*nb),DC=new Float32Array(nb*nb).fill(999),NP=new Uint8Array(nb*nb);
-  for(let j=0;j<nb;j++)for(let i=0;i<nb;i++){const x=x0+(i-1)*CST,z=z0+(j-1)*CST,k=j*nb+i;
+  for(let j=0;j<nb;j++){yield;for(let i=0;i<nb;i++){const x=x0+(i-1)*CST,z=z0+(j-1)*CST,k=j*nb+i;
     if(road){const g=groundC(x,z,lo,hi);HB[k]=g.h;DC[k]=g.dc;NP[k]=g.np?1:0;
       if(g.i>=0&&g.off<0&&g.off>-(HW+27)&&i>=1&&i<=n1&&j>=1&&j<=n1){
        const station=RS[g.i-RB].stn,walk=g.off>-(HW+11)&&cityAt(g.i*DS)&&coastW(x,z)>.36;
        if(station||walk)paving[(j-1)*n1+i-1]=1
-      }}else HB[k]=cH(x,z)}
+      }}else HB[k]=cH(x,z)}}
   const hs=new Float32Array(n1*n1),np=new Uint8Array(n1*n1),pos=new Float32Array(n1*n1*3),col=new Float32Array(n1*n1*3),c=new THREE.Color();
-  for(let j=0;j<n1;j++)for(let i=0;i<n1;i++){const k=(j+1)*nb+i+1,h=HB[k],v=j*n1+i;hs[v]=h;np[v]=NP[k];pos[v*3]=i*CST;pos[v*3+1]=h;pos[v*3+2]=j*CST;
+  for(let j=0;j<n1;j++){yield;for(let i=0;i<n1;i++){const k=(j+1)*nb+i+1,h=HB[k],v=j*n1+i;hs[v]=h;np[v]=NP[k];pos[v*3]=i*CST;pos[v*3+1]=h;pos[v*3+2]=j*CST;
     const sl=Math.hypot(HB[k+1]-HB[k-1],HB[k+nb]-HB[k-nb])/(2*CST),x=x0+i*CST+WO[0],z=z0+j*CST+WO[1],n=fbm(x*.02,z*.02);
     const fo=fbm(x*.003+7,z*.003);zoneW(x-WO[0],z-WO[1]);
     c.copy(TC.g1).lerp(TC.g2,smooth(.4,.68,n)).lerp(TC.g3,smooth(.45,.65,fo)*.7).lerp(TC.dry,smooth(.62,.8,fbm(x*.006-3,z*.006))*.45);
@@ -8759,10 +8852,10 @@ function buildTerrain(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max
       c.lerp(_c2,ZW.c*grass)
     }
     const dc=DC[k];if(dc<3.5)c.lerp(TC.grav,.8*(1-smooth(1.5,3.5,dc)));
-    col[v*3]=c.r;col[v*3+1]=c.g;col[v*3+2]=c.b}
-  const idx=[],tri=(a,b,d)=>{if(np[a]|np[b]|np[d]){const h1=hs[a],h2=hs[b],h3=hs[d];if(Math.max(h1,h2,h3)-Math.min(h1,h2,h3)>6)return}idx.push(a,b,d)};
+    col[v*3]=c.r;col[v*3+1]=c.g;col[v*3+2]=c.b}}
+  yield;const idx=[],tri=(a,b,d)=>{if(np[a]|np[b]|np[d]){const h1=hs[a],h2=hs[b],h3=hs[d];if(Math.max(h1,h2,h3)-Math.min(h1,h2,h3)>6)return}idx.push(a,b,d)};
   for(let j=0;j<CS;j++)for(let i=0;i<CS;i++){const a=j*n1+i,b=a+n1;tri(a,b,a+1);tri(b,b+1,a+1)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();g.userData.own=1;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();g.userData.own=1;yield;
   const grp=new THREE.Group();grp.position.set(x0,0,z0);const tm=new THREE.Mesh(g,terrMatC);tm.receiveShadow=tm.castShadow=true;grp.add(tm);{const fm=shoreFoam(hs,x0,z0);if(fm)grp.add(fm)}
   const r=mul(cx*73856093^cz*19349663^WSEED),mb=new MB(),pfb=new MB(),lb=new MB(),rot=[];
   const pick=a=>a[r()*a.length|0],put=(t,bx,bz,ry,dx,dz,cols,s=1,yo=0)=>{const cs=Math.cos(ry),sn=Math.sin(ry),px=bx+dx*cs+dz*sn,pz=bz-dx*sn+dz*cs;if(px<0||pz<0||px>CH||pz>CH)return;mb.add(t,px,hsAt(hs,px/CST,pz/CST)+yo,pz,ry,s,s,s,cols)};
@@ -8791,7 +8884,7 @@ function buildTerrain(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max
    }
   }
   const palm=(lx,y,lz,ry,sx,sy,sz,leaf)=>{treeCol(lx,lz,y,.6*sx,9*sy);mb.add(TPL.palm,lx,y,lz,ry,sx,sy,sz);pfb.add(TPL.palmF,lx,y,lz,ry,sx,sy,sz,[leaf])};
-  for(let k=0;k<160;k++){const lx=r()*CH,lz=r()*CH,x=x0+lx,z=z0+lz,rr=r(),ry=r()*6.28,sc=.75+r()*.7;
+  for(let k=0;k<160;k++){if(!(k&7))yield;const lx=r()*CH,lz=r()*CH,x=x0+lx,z=z0+lz,rr=r(),ry=r()*6.28,sc=.75+r()*.7;
     if(plots.length&&plots.some(p=>(x-p.x)**2+(z-p.z)**2<110))continue;
     if(rr>smooth(.38,.6,fbm((x+WO[0])*.003+7,(z+WO[1])*.003))*.9+.04&&zk(zoneU(x,z),'m')<.3)continue;
     if(road){const q=groundC(x,z,lo,hi);if(q.dc<7)continue;if(q.i>=0){const s=RS[q.i-RB];if((s.br&&q.dc<40)||(villageAt(q.i*DS)&&Math.abs(q.off)<90)||(cityAt(q.i*DS)&&Math.abs(q.off)<140)||atStation(q))continue}}
@@ -8824,7 +8917,7 @@ function buildTerrain(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max
     if(zn===1)leaf.lerp(SNOWC,pine?.55:.2);
     treeCol(lx,lz,h,.7*sc,9*sc);mb.add(pine?TPL.pine:zn===1?TPL.bare:TPL.round,lx,h-.3,lz,ry,sc,sc*(.85+r()*.4),sc,[TRUNK,leaf])}
   // sakura valley: ponds with lily pads, arched footbridges over the rivers, the odd pagoda
-  if(zk(zoneU(x0+CH/2,z0+CH/2),'j')>.3){const pg=[],c0=Math.floor((x0+WO[0])/150),c1=Math.floor((x0+CH+WO[0])/150),d0=Math.floor((z0+WO[1])/150),d1=Math.floor((z0+CH+WO[1])/150);
+  yield;if(zk(zoneU(x0+CH/2,z0+CH/2),'j')>.3){const pg=[],c0=Math.floor((x0+WO[0])/150),c1=Math.floor((x0+CH+WO[0])/150),d0=Math.floor((z0+WO[1])/150),d1=Math.floor((z0+CH+WO[1])/150);
     for(let ci=c0;ci<=c1;ci++)for(let cj=d0;cj<=d1;cj++){const p=pondGet(ci,cj);if(!p)continue;const px=p.x-WO[0]-x0,pz=p.z-WO[1]-z0;if(px<0||pz<0||px>=CH||pz>=CH)continue;
       const pr=mul(ci*31+cj*977+WSEED);pg.push(new THREE.CircleGeometry(p.R*.95,22).rotateX(-Math.PI/2).translate(px,p.L,pz));
       for(let k=0,n=12+pr()*12|0;k<n;k++){const a=pr()*6.28,d=Math.sqrt(pr())*p.R*.78,s=.6+pr()*.6;mb.add(TPL.lily,px+Math.cos(a)*d,p.L+.02,pz+Math.sin(a)*d,pr()*6.28,s,1,s,[new THREE.Color().setHSL(.25+pr()*.06,.55,.3+pr()*.08)]);
@@ -8832,13 +8925,13 @@ function buildTerrain(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max
       for(let k=0,n=3+pr()*4|0;k<n;k++){const a=pr()*6.28,d=p.R*(1+pr()*.15),s=.4+pr()*.6,qx=px+Math.cos(a)*d,qz=pz+Math.sin(a)*d;if(qx>0&&qz>0&&qx<CH&&qz<CH&&!(road&&atStation(groundC(x0+qx,z0+qz,lo,hi))))mb.add(TPL.rock,qx,hsAt(hs,qx/CST,qz/CST)-.35*s,qz,pr()*6,s,s*.6,s,[JSTONE])}
       {const a=pr()*6.28,qx=px+Math.cos(a)*p.R*1.35,qz=pz+Math.sin(a)*p.R*1.35;if(qx>1&&qz>1&&qx<CH-1&&qz<CH-1&&!(road&&atStation(groundC(x0+qx,z0+qz,lo,hi)))){mb.add(TPL.toro,qx,hsAt(hs,qx/CST,qz/CST)-.05,qz,a,1,1,1);lb.add(TPL.toroF,qx,hsAt(hs,qx/CST,qz/CST)-.05,qz,a,1,1,1)}}}
     if(pg.length){const m=new THREE.Mesh(mergeGeometries(pg),pondMat);m.geometry.userData.own=1;m.receiveShadow=true;grp.add(m)}
-    for(let k=0;k<36;k++){const lx=15+r()*(CH-30),lz=15+r()*(CH-30),X=x0+lx+WO[0],Z=z0+lz+WO[1];if(rivD(X,Z)>1.6)continue;
+    for(let k=0;k<36;k++){if(!(k&7))yield;const lx=15+r()*(CH-30),lz=15+r()*(CH-30),X=x0+lx+WO[0],Z=z0+lz+WO[1];if(rivD(X,Z)>1.6)continue;
       if(r()<.45)break;const e=3,gx=rivD(X+e,Z)-rivD(X-e,Z),gz=rivD(X,Z+e)-rivD(X,Z-e),gl=Math.hypot(gx,gz);if(gl<1e-4)break;const ux=gx/gl,uz=gz/gl;
       let a=0,b=0;for(;a<18;a+=.5)if(cH(x0+lx+ux*a,z0+lz+uz*a)>WATER+.8)break;for(;b<18;b+=.5)if(cH(x0+lx-ux*b,z0+lz-uz*b)>WATER+.8)break;
       if(a>=18||b>=18)break;a+=2.5;b+=2.5;const ha=cH(x0+lx+ux*a,z0+lz+uz*a),hb=cH(x0+lx-ux*b,z0+lz-uz*b);if(Math.abs(ha-hb)>2.5)break;
       if(road){const q=groundC(x0+lx,z0+lz,lo,hi);if(q.dc<30)break}
       const cx2=lx+ux*(a-b)/2,cz2=lz+uz*(a-b)/2;mb.add(TPL.taiko,cx2,Math.max(ha,hb)+.05,cz2,Math.atan2(-uz,ux),(a+b)/20,1,1);grp.userData.taiko=[x0+cx2,Math.max(ha,hb),z0+cz2];break}
-    for(let k=0;k<70;k++){const lx=r()*CH,lz=r()*CH,h=hsAt(hs,lx/CST,lz/CST);if(h<WATER-1.3||h>WATER+1.3)continue;const s=.55+r()*1.3;   // boulders along the banks
+    for(let k=0;k<70;k++){if(!(k&15))yield;const lx=r()*CH,lz=r()*CH,h=hsAt(hs,lx/CST,lz/CST);if(h<WATER-1.3||h>WATER+1.3)continue;const s=.55+r()*1.3;   // boulders along the banks
       if(road){const q=groundC(x0+lx,z0+lz,lo,hi);if(q.dc<5||atStation(q))continue}mb.add(TPL.rock,lx,h-.3*s,lz,r()*6,s,s*.65,s*1.1,[JSTONE.clone().multiplyScalar(.85+r()*.3)])}
     if(r()<.14){const lx=25+r()*110,lz=25+r()*110,h=hsAt(hs,lx/CST,lz/CST);let flat=true;for(const [dx,dz] of[[-6,-6],[6,-6],[-6,6],[6,6]])if(Math.abs(hsAt(hs,(lx+dx)/CST,(lz+dz)/CST)-h)>1.3)flat=false;
       if(flat&&h>WATER+2&&!pondAt(x0+lx+WO[0],z0+lz+WO[1])&&rivD(x0+lx+WO[0],z0+lz+WO[1])>40&&(!road||groundC(x0+lx,z0+lz,lo,hi).dc>45))treeCol(lx,lz,h,7,14),mb.add(TPL.pagoda,lx,h+.2,lz,r()*1.57,1.15,1.15,1.15)}}
@@ -8856,7 +8949,7 @@ function buildTerrain(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max
     else{put(TPL.towel,lx,lz,ry,0,0,[pick(POP),pick(PAST)]);put(TPL.towel,lx,lz,ry+(r()-.5)*.4,1.3,.2,[pick(POP),pick(PAST)])}};
   if(coastW(x0+CH/2,z0+CH/2)>.3&&r()<.3)for(let k=0;k<14;k++){const lx=10+r()*(CH-20),lz=10+r()*(CH-20),h=hsAt(hs,lx/CST,lz/CST);if(h<WATER+.2||h>WATER+1.4)continue;
     if(road&&groundC(x0+lx,z0+lz,lo,hi).dc<16)continue;mb.add(TPL.pier,lx,WATER+1.05,lz,seaRy(lx,lz),1,1,1);break}
-  if(coastW(x0+CH/2,z0+CH/2)>.05)for(let k=0;k<186;k++){const lx=r()*CH,lz=r()*CH,x=x0+lx,z=z0+lz,h=hsAt(hs,lx/CST,lz/CST),cw=coastW(x,z),ry=r()*6.28,rr=r();if(r()>cw)continue;
+  if(coastW(x0+CH/2,z0+CH/2)>.05)for(let k=0;k<186;k++){if(!(k&15))yield;const lx=r()*CH,lz=r()*CH,x=x0+lx,z=z0+lz,h=hsAt(hs,lx/CST,lz/CST),cw=coastW(x,z),ry=r()*6.28,rr=r();if(r()>cw)continue;
     if(h<WATER-5){if(rr<.013)mb.add(TPL.boat,lx,WATER,lz,ry,1,1,1,[r()<.3?new THREE.Color(0xc8322a):null]);continue}
     if(road){const q=groundC(x,z,lo,hi);if(q.dc<6||atStation(q))continue;if(q.i>=0&&((cityAt(q.i*DS)&&q.off>-25)||(villageAt(q.i*DS)&&Math.abs(q.off)<50)))continue}
     const cd=shoreDist(x,z);if(cd>36||coastOffset(x,z)>-12||pavedPlot(lx,lz))continue;
@@ -8866,50 +8959,62 @@ function buildTerrain(cx,cz){const x0=cx*CH,z0=cz*CH,n1=CS+1,nb=CS+3,lo=Math.max
   if(r()<.45){const lx=20+r()*120,lz=20+r()*120,x=x0+lx,z=z0+lz,tr=r();
     if(!zk(zoneU(x,z),'m')&&fbm((x+WO[0])*.0012-40,(z+WO[1])*.0012)>.5){const h=hsAt(hs,lx/CST,lz/CST);if(h>6&&h<140&&(!road||groundC(x,z,lo,hi).dc>110)){const t=makeTurbine(tr);t.position.set(lx,h-.5,lz);treeCol(lx,lz,h,2.2,80);grp.add(t);rot.push(t.userData.rotor)}}}
   const fb=new MB();
-  for(let k=0;k<8;k++){const px=r()*CH,pz=r()*CH,x=x0+px,z=z0+pz;zoneW(x,z);if(ZW.w>.35||ZW.m>.22||fbm((x+WO[0])*.004+9,(z+WO[1])*.004)<.4)continue;
+  for(let k=0;k<8;k++){yield;const px=r()*CH,pz=r()*CH,x=x0+px,z=z0+pz;zoneW(x,z);if(ZW.w>.35||ZW.m>.22||fbm((x+WO[0])*.004+9,(z+WO[1])*.004)<.4)continue;
     if(ZW.c>.45&&shoreDist(x,z)<31)continue;if(ZW.j>.5&&inPond(x+WO[0],z+WO[1],1.15))continue;const pal=ZW.c>.5?[0,1,5,6,0]:ZW.f>.5?[1,2,4,2]:ZW.j>.5?[5,6,5,4]:[0,1,2,3,4,5,6],ci=pick(pal),n=8+r()*14|0;
     for(let j=0;j<n;j++){const lx=px+(r()-.5)*16,lz=pz+(r()-.5)*16;if(lx<0||lz<0||lx>CH||lz>CH)continue;const h=hsAt(hs,lx/CST,lz/CST);if(h<WATER+1.3||h>75)continue;
       if(road){const q=groundC(x0+lx,z0+lz,lo,hi);if(q.dc<4.5||atStation(q)&&q.off<0)continue;if(q.i>=0&&(villageAt(q.i*DS)||cityAt(q.i*DS))&&Math.abs(q.off)<70)continue}
       if(pavedPlot(lx,lz))continue;const sc=1.05+r()*.65;fb.add(TPL.flower,lx,h-.04,lz,r()*6,sc,sc*(.8+r()*.5),sc,[null,flowerCol(r()<.8?ci:r()*7|0,r),null])}}
-  const fm=fb.mesh(flowerMatC);if(fm)grp.add(fm);
+  yield;const fm=fb.mesh(flowerMatC);if(fm)grp.add(fm);
   // grass tufts + bushes: dense on the road verges, patchy meadows further out, tinted from the ground colour underneath
   const dcAt=(fi,fj)=>{if(!road)return 999;const i=clamp(Math.floor(fi),0,CS-1),j=clamp(Math.floor(fj),0,CS-1),u=fi-i,v=fj-j,k=(j+1)*nb+i+1,a=DC[k],b=DC[k+1],c2=DC[k+nb],d=DC[k+nb+1];
     return Math.max(a,b,c2,d)>900?Math.min(a,b,c2,d):(a*(1-u)+b*u)*(1-v)+(c2*(1-u)+d*u)*v};
   // density + base colour are worked out once per 5 m terrain cell, so each tuft is only a few cheap lookups (chunk builds stay quick)
-  const gl=[],gc=new THREE.Color(),cc=new THREE.Color(),hsl={};
-  for(let j=0;j<CS;j++)for(let i=0;i<CS;i++){const fi=i+.5,fj=j+.5,h=hsAt(hs,fi,fj);if(h<WATER+1.1||h>125)continue;
+  const gl=[],gc=new THREE.Color(),cc=new THREE.Color(),hsl={},gk=LV[QL].gr;   // lower levels don't even create the grass they won't draw
+  for(let j=0;j<CS;j++){yield;for(let i=0;i<CS;i++){const fi=i+.5,fj=j+.5,h=hsAt(hs,fi,fj);if(h<WATER+1.1||h>125)continue;
     const a0=hs[j*n1+i],a1=hs[j*n1+i+1],a2=hs[(j+1)*n1+i],a3=hs[(j+1)*n1+i+1],sl=Math.max(Math.abs(a1-a0+a3-a2),Math.abs(a2-a0+a3-a1))/(2*CST);if(sl>1.15)continue;
     const dc=dcAt(fi,fj);if(dc<1.2)continue;const vi=Math.round(fj)*n1+Math.round(fi),cr=col[vi*3],cg=col[vi*3+1];const x=x0+fi*CST,z=z0+fj*CST;zoneW(x,z);if(ZW.m>.2&&sl>.43)continue;if(ZW.j>.5&&inPond(x+WO[0],z+WO[1]))continue;
     const dune=cr>cg*1.04;if(dune&&!(ZW.c>.45&&h>WATER+2.8))continue;  // sand, rock, dirt: no grass, except sparse dune grass on the resort coast
     const mead=fbm((x+WO[0])*.011+3,(z+WO[1])*.011),dn=dune?(dc<14?1.1:.45)*smooth(.3,.6,mead)*ZW.c:(dc<20?8:dc<32?4.4:(smooth(.38,.58,mead)*2.6+.2))*(1-ZW.w*.75)*(1-smooth(.8,1.15,sl)*.8);
     if(dune)cc.setHSL(.15+r()*.05,.42,.5);else{cc.setRGB(col[vi*3],col[vi*3+1],col[vi*3+2]).getHSL(hsl);cc.setHSL(hsl.h,Math.min(1,hsl.s*1.08),hsl.l)}
-    for(let n=Math.floor(dn+r());n>0;n--){const lx=(i+r())*CST,lz=(j+r())*CST,ti=lx/CST,tj=lz/CST;if(road&&dcAt(ti,tj)<4.8)continue;if(np[Math.round(tj)*n1+Math.round(ti)]||pavedPlot(lx,lz))continue;
+    for(let n=Math.floor(dn*gk+r());n>0;n--){const lx=(i+r())*CST,lz=(j+r())*CST,ti=lx/CST,tj=lz/CST;if(road&&dcAt(ti,tj)<4.8)continue;if(np[Math.round(tj)*n1+Math.round(ti)]||pavedPlot(lx,lz))continue;
       const s=.6+r()*.85,fl=!dune&&r()<.05;if(fl)gc.setHSL([0,.13,.85,.6,.08][r()*5|0],.85,.6);else gc.copy(cc).multiplyScalar(1.1+r()*.42);
-      gl.push({p:new V3(lx,hsAt(hs,ti,tj)-.06,lz),s:new V3(s,(.7+r()*.95)*(fl?.8:1)*(dc<12?.85:1),s),ry:r()*6.28,c:gc.clone()})}}
-  for(let k=0;k<70;k++){const lx=r()*CH,lz=r()*CH,fi=lx/CST,fj=lz/CST,h=hsAt(hs,fi,fj);if(h<WATER+1.4||h>115)continue;const dc=dcAt(fi,fj);if(dc<6.5)continue;
+      gl.push({p:new V3(lx,hsAt(hs,ti,tj)-.06,lz),s:new V3(s,(.7+r()*.95)*(fl?.8:1)*(dc<12?.85:1),s),ry:r()*6.28,c:gc.clone()})}}}
+  for(let k=0;k<70;k++){if(!(k&15))yield;const lx=r()*CH,lz=r()*CH,fi=lx/CST,fj=lz/CST,h=hsAt(hs,fi,fj);if(h<WATER+1.4||h>115)continue;const dc=dcAt(fi,fj);if(dc<6.5)continue;
     zoneW(x0+lx,z0+lz);if(ZW.m>.18)continue;if(ZW.c>.3&&h<WATER+3.6)continue;if(ZW.j>.5&&inPond(x0+lx+WO[0],z0+lz+WO[1],1.2))continue;if(r()>(dc<40?.75:.4)*(1-ZW.w*.6)*(1-ZW.c*.6))continue;
     const vi=Math.round(fj)*n1+Math.round(fi);if(np[vi]||paving[vi]||road&&atStation(groundC(x0+lx,z0+lz,lo,hi)))continue;const s=.55+r()*.75;if(col[vi*3]>col[vi*3+1]*1.04)gc.setHSL(.27+r()*.06,.5,.27);else gc.setRGB(col[vi*3],col[vi*3+1],col[vi*3+2]);gc.multiplyScalar(.85+r()*.3);const hsl=gc.getHSL({});
     mb.add(TPL.bush,lx,h-.12,lz,r()*6.28,s,s*(.75+r()*.4),s,[new THREE.Color().setHSL(hsl.h+(r()-.5)*.05,Math.min(1,hsl.s*1.15+.05),hsl.l*.85)])}
-  let gm=null;if(gl.length){for(let i=gl.length-1;i>0;i--){const j=r()*(i+1)|0,t=gl[i];gl[i]=gl[j];gl[j]=t}gm=instMesh(GRASSGEO,grassMatC,gl,false,grp)}
-  const pm=mb.mesh(propMatC);if(pm){pm.castShadow=pm.receiveShadow=true;grp.add(pm)}
-  const lbm=lb.mesh(winMat);if(lbm)grp.add(lbm);
+  yield;let gm=null;if(gl.length){for(let i=gl.length-1;i>0;i--){const j=r()*(i+1)|0,t=gl[i];gl[i]=gl[j];gl[j]=t}gm=instMesh(GRASSGEO,grassMatC,gl,false,grp)}
+  yield;const pm=mb.mesh(propMatC);if(pm){pm.castShadow=pm.receiveShadow=true;grp.add(pm)}
+  yield;const lbm=lb.mesh(winMat);if(lbm)grp.add(lbm);
   const pfm=pfb.mesh(frondMatC);if(pfm){pfm.castShadow=pfm.receiveShadow=true;grp.add(pfm)}
-  cruiseGroup.add(grp);TCH.set(tkey(cx,cz),{g:grp,hs,plots,solids,rot,fl:fm,gr:gm});rot.forEach(o=>ROT.add(o))}
+  grp.matrixAutoUpdate=false;grp.updateMatrix();for(const o of grp.children)if(o.isMesh){o.matrixAutoUpdate=false;o.updateMatrix()}   // it never moves
+  cruiseGroup.add(grp);TCH.set(tkey(cx,cz),{g:grp,hs,plots,solids,rot,fl:fm,gr:gm,gk});rot.forEach(o=>ROT.add(o))}
 function disposeGroup(g){g.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry&&o.geometry.userData.own)o.geometry.dispose()});g.removeFromParent()}
-function streamCruise(tb,rb){genRoad(P.pos.z+CRAD+380);
-  {const cl=Math.max(Math.ceil(RB/RCN),Math.floor((P.ci-420)/RCN)),pc=Math.floor(P.ci/RCN);let b=0;
-   for(let d=0;b<rb;d++){const ca=pc+d,cb=pc-d;let any=false;
-     if(nM>ca*RCN+RCN+140){any=true;if(!RCH.has(ca)){buildRoadChunk(ca);b++}}
-     if(d>0&&cb>=cl){any=true;if(!RCH.has(cb)&&b<rb){buildRoadChunk(cb);b++}}
-     if(!any)break}}
-  const pcx=Math.floor(P.pos.x/CH),pcz=Math.floor(P.pos.z/CH),R=Math.ceil(CRAD/CH)+1;
-  for(let n=0;n<tb;n++){let bx=0,bz=0,bd=CRAD*CRAD,f=false;
-    for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++){const cx=pcx+dx,cz=pcz+dz,ex=(cx+.5)*CH-P.pos.x,ez=(cz+.5)*CH-P.pos.z,d=ex*ex+ez*ez;if(d<bd&&!TCH.has(tkey(cx,cz))){bd=d;bx=cx;bz=cz;f=true}}
-    if(!f)break;buildTerrain(bx,bz)}
-  const gk=GFX==='perf'?.6:1;
-  for(const t of TCH.values()){const ex=t.g.position.x+CH/2-P.pos.x,ez=t.g.position.z+CH/2-P.pos.z,d=ex*ex+ez*ez,bx=Math.max(0,Math.abs(ex)-CH/2),bz=Math.max(0,Math.abs(ez)-CH/2),db=bx*bx+bz*bz;if(t.fl)t.fl.visible=d<460*460;
+let TJ=null;   // the tile being built: {x,z,g: the job}
+function nextTile(){const pcx=Math.floor(P.pos.x/CH),pcz=Math.floor(P.pos.z/CH),R=Math.ceil(VIEW/CH)+1;let b=null,bd=VIEW*VIEW;
+  for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++){const x=pcx+dx,z=pcz+dz,ex=(x+.5)*CH-P.pos.x,ez=(z+.5)*CH-P.pos.z,d=ex*ex+ez*ez;if(d<bd&&!TCH.has(tkey(x,z))){bd=d;b={x,z}}}
+  return b}
+function streamCruise(tb,rb){const full=tb>=99,now=()=>performance.now(),t0=now(),want=LV[QL].view;
+  if(VIEW!==want){VIEW=full||state!=='cruise'?want:VIEW<want?Math.min(want,VIEW+2):Math.max(want,VIEW-2);applyFog()}   // the haze slides in or out, it never jumps
+  // per-frame time for new scenery: about a sixth of the frame, more only when the road ahead is about to run out of it
+  const base=clamp(QA.A.m||16.7,12,34)*.16/SUBN;
+  genRoad(P.pos.z+CRAD+380);
+  {const cl=Math.max(Math.ceil(RB/RCN),Math.floor((P.ci-420)/RCN)),pc=Math.floor(P.ci/RCN),near=c=>Math.abs(RS[c*RCN-RB].p.z-P.pos.z)<VIEW+60,go=d=>b<rb&&(rb>9||d<4||now()-t0<base);let b=0;
+   for(let d=0;go(d);d++){const ca=pc+d,cb=pc-d;let any=false;
+     if(nM>ca*RCN+RCN+140&&near(ca)){any=true;if(!RCH.has(ca)){buildRoadChunk(ca);b++}}
+     if(d>0&&cb>=cl&&near(cb)){any=true;if(!RCH.has(cb)&&go(d)){buildRoadChunk(cb);b++}}
+     if(!any)break}
+   for(const [c,g] of RCH){const s=RS[c*RCN-RB];g.visible=!s||Math.abs(s.p.z-P.pos.z)<VIEW+200}}
+  if(full){TJ=null;for(let n=0;n<tb;n++){const q=nextTile();if(!q)break;buildTerrain(q.x,q.z)}}
+  else if(tb)for(;;){
+    if(!TJ){const q=nextTile();if(!q)break;TJ={x:q.x,z:q.z,g:terrainJob(q.x,q.z)}}
+    const d=Math.hypot((TJ.x+.5)*CH-P.pos.x,(TJ.z+.5)*CH-P.pos.z)/VIEW,bud=base*(1+3*smooth(.92,.62,d));
+    while(now()-t0<bud)if(TJ.g.next().done){TJ=null;break}
+    if(TJ||now()-t0>=bud)break}
+  const gr=LV[QL].gr,vk=VIEW/CRAD,seen=(VIEW+140)*(VIEW+140);
+  for(const t of TCH.values()){const ex=t.g.position.x+CH/2-P.pos.x,ez=t.g.position.z+CH/2-P.pos.z,d=ex*ex+ez*ez,bx=Math.max(0,Math.abs(ex)-CH/2),bz=Math.max(0,Math.abs(ez)-CH/2),db=(bx*bx+bz*bz)/(vk*vk);t.g.visible=d<seen;if(t.fl)t.fl.visible=d<460*460*vk*vk;
     // grass: full density close by, thinned (shuffled, so evenly) with distance, gone past ~340 m where a tuft is a pixel
-    if(t.gr){const n=t.gr.userData.n,f=db<110*110?1:db<190*190?.5:db<260*260?.22:0;t.gr.visible=f>0;t.gr.count=Math.round(n*f*gk)}}
+    if(t.gr){const n=t.gr.userData.n,f=db<110*110?1:db<190*190?.5:db<260*260?.22:0;t.gr.visible=f>0;t.gr.count=Math.round(n*f*Math.min(1,gr/t.gk))}}
   if(Math.random()<.1){const lim=(CRAD+260)*(CRAD+260);
     for(const [k,t] of TCH){const ex=t.g.position.x+CH/2-P.pos.x,ez=t.g.position.z+CH/2-P.pos.z;if(ex*ex+ez*ez>lim){disposeGroup(t.g);t.rot.forEach(o=>ROT.delete(o));TCH.delete(k)}}
     for(const [c,g] of RCH)if((c+1)*RCN<P.ci-520||c*RCN>P.ci+1200){disposeGroup(g);RCH.delete(c);COLL.delete(c)}
@@ -9682,7 +9787,7 @@ const v=Math.hypot(P.vx,P.vz)*3.6;setT('odo',(P.odo/1000).toFixed(1)+'<small> KM
   if(CR.race&&CR.race.ph!=='done'){const r=CR.race,first=P.cs>=r.rv.s,gap=Math.abs(P.cs-r.rv.s),left=Math.max(0,r.fs-P.cs);setT('crpos',r.ph==='count'?'VS '+r.name:r.boss?ORDS[bossPlace()]+'<small>/6</small>':first?'1ST':'2ND');
     setT('crinfo',r.boss?r.ph==='count'?'TOP 3 '+(podium(ADV.zone)?'PAYS':'OPENS '+ROADS[ADV.zone+1].name.toUpperCase()):r.name+' '+Math.round(gap)+' M '+(first?'BEHIND':'AHEAD'):r.ph==='count'?'GET READY':'FINISH '+(left>1000?(left/1000).toFixed(2)+' KM':Math.round(left)+' M')+' · '+r.name+' '+Math.round(gap)+' M '+(first?'BEHIND':'AHEAD'))}
   setT('spd',Math.round(v));setT('gear',P.vF<-.5?'R':gearOf(Math.abs(P.vF)*gearK())+1);drawGauge(v,P.nitro)}
-function teardownCruise(){shelter.reset();for(const f of FALLEN)f.grp.removeFromParent();FALLEN.length=0;for(const t of TCH.values())disposeGroup(t.g);TCH.clear();for(const g of RCH.values())disposeGroup(g);RCH.clear();COLL.clear();ROT.clear();
+function teardownCruise(){shelter.reset();TJ=null;for(const f of FALLEN)f.grp.removeFromParent();FALLEN.length=0;for(const t of TCH.values())disposeGroup(t.g);TCH.clear();for(const g of RCH.values())disposeGroup(g);RCH.clear();COLL.clear();ROT.clear();
   TRAF.forEach(t=>{t.active=false;t.car.visible=false});evClear();TRAIN.active=false;TRAIN.grp.visible=false;RS=[];RB=0;nXY=nY=nS=nF=nM=0;nextRC=0;tunL.intensity=0;CR.tf=CR.eyes=0;CR.arrival=0;stScan=0;nextSt=600;GS=null;ZSH=0;ADV.on=false;ADV.g=null;advArrow.visible=false;STN.length=0;if(CHASE)endChase();SCAM.length=0;CAMG.forEach(p=>p.g.visible=false);snowMat.uniforms.amt.value=0;petalMat.uniforms.amt.value=0;PONDS.clear()}
 function buildCruiseWorld(){teardownCruise();ADV.on=!NET.inGame&&!DAILY.on;if(ADV.on&&ADV.zone!==BANK.zone)useRoad(BANK.zone);advArrow.visible=false;Object.assign(ADV,{g:null,out:false,start:BR.on?LAST:BANK.start,stuck:0,dry:0,warn:0});ADV.last=ADV.start;
   const road=ROADS[ADV.zone];ZSEQ=ADV.on?road.seq:'smjcwf';NZ=ZSEQ.length;
@@ -10220,8 +10325,8 @@ function updatePlanes(dt){const S=PLN;S.g.position.copy(camera.position);S.t+=dt
     const j=i*6;S.pos[j]=Q.p.x-sx;S.pos[j+1]=Q.p.y;S.pos[j+2]=Q.p.z-sz;S.pos[j+3]=Q.p.x+sx;S.pos[j+4]=Q.p.y;S.pos[j+5]=Q.p.z+sz;
     S.age[i*2]=S.age[i*2+1]=si<0?1:Q.a/26}
   S.tg.attributes.position.needsUpdate=true;S.tg.attributes.age.needsUpdate=true}
-function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.05);last=now;
-  fpsN++;if(now-fpsT>500){const fps=fpsN*1000/(now-fpsT);dynRes(fps,now);if(fpsOn)$('fps').textContent=Math.round(fps)+' FPS · '+(GFX==='perf'?'PERFORMANCE':'QUALITY')+(PR<prMax()-.01?' · '+Math.round(PR/prMax()*100)+'% RES':'');fpsN=0;fpsT=now}
+function frame(now){requestAnimationFrame(frame);if(QA.hold(now))return;const t0=performance.now();let dt=Math.min((now-last)/1000,.14);last=now;
+  renderer.info.reset();fpsN++;if(now-fpsT>500){if(fpsOn)$('fps').textContent=QA.text(fpsN*1000/(now-fpsT));fpsN=0;fpsT=now}
   pad.tick(now,dt);
   if(garage.active){garage.frame();return}
   if(photo.active){photo.frame(dt);return}
@@ -10236,7 +10341,8 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000
   }
   drawTitle.dirty=true;
   U.time.value+=dt;
-  sim(dt,now);
+  // a slow frame is simulated in several steps instead of being cut short, so the game never runs in slow motion
+  SUBN=Math.max(1,Math.ceil(dt/.05-.001));for(let i=0;i<SUBN;i++)sim(dt/SUBN,now);
   updateCamera(dt);
   const psc=innerHeight*PR/(2*Math.tan(camera.fov*Math.PI/360));pMat.uniforms.sc.value=psc;motes.uniforms.sc.value=psc;motes.uniforms.cam.value.copy(camera.position);rainLines.material.uniforms.cam.value.copy(camera.position);if(mode==="cruise")tunnelWeather();
   sky.position.copy(camera.position);
@@ -10244,7 +10350,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000
   const sp=Math.hypot(P.vx,P.vz);finalPass.uniforms.spd.value=damp(finalPass.uniforms.spd.value,state==='menu'?0:clamp((sp-35)/55,0,1)*.8+(P.boost?.5:0),3,dt);finalPass.uniforms.time.value=U.time.value;finalPass.uniforms.nit.value=state==='menu'?0:NB;
   updateAudio(Math.abs(P.vF),P.thr||(state==='countdown'&&(keys.gas||pad.gas)),P.drift||0,P.boost,P.air);
   if(state==='cruise')cruiseHUD();else if(state!=='menu')updateHUD();if(TOUCHUI)touchHUD();
-  nitroTrails(dt);updateLamps();updateFX();updatePlanes(dt);composer.render();
+  nitroTrails(dt);updateLamps();updateFX();updatePlanes(dt);QA.test();composer.render();QA.cpu(performance.now()-t0)
 }
 function sim(dt,now){
   updateCycle(dt);
@@ -10558,7 +10664,7 @@ const drawTitle=(()=>{
  const still=matchMedia('(prefers-reduced-motion:reduce)');
  function render(now){
   const w=Math.max(innerWidth,1),h=Math.max(innerHeight,1),ratio=w/h,mobile=ratio<1;
-  const signature=[VK,weather,w,h,GFX,still.matches,garageRevision].join('|');
+  const signature=[VK,weather,w,h,QL,PR,still.matches,garageRevision].join('|');
   if(!render.dirty&&signature===key&&(still.matches||now-lastDraw<32))return;
   render.dirty=false;key=signature;
   if(!still.matches)time+=Math.min(.085,(now-lastDraw)/1000);lastDraw=now;
@@ -11333,7 +11439,7 @@ const pad=(()=>{
 })();
 
 // debug hook for testing: window.__g
-window.__g={updateCamera,updatePlanes,TPL,get AC(){return AC},get AU(){return AU},MBUS,MUS,MTRACKS,musicTick,nextTrack,initAudio,updateAudio,nitroTrails,NET,drive,setVehicle,applyGfx,composer,renderer,VEH,get VK(){return VK},get TOD(){return TOD},set TOD(v){TOD=v;envT=0},scene,pts,startCruise,goMenu,get mode(){return mode},CRZ:{get WO(){return WO},get CHASE(){return CHASE},COPS,startChase,FUJI,CR,CB,SCAM,cbAdd,cH,rivD,rivRaw,pondGet,PONDS,zk,zoneU,get RS(){return RS},get RB(){return RB},get nM(){return nM},TCH,RCH,TRAF,TRAIN,roadQuery,rAt,CR,terrainH,STN,cityAt,zoneW,COLL,get EV(){return EV},RIV,evStart,evSpawn,FIN,place:(i,o)=>{genRoad(RS[Math.min(i,nM-1)-RB].p.z+1400);placeOnRoad(i,o);streamCruise(999,999)},genRoad,villageAt},P,AIS,SHORTS,RAMPS,camera,get state(){return state},sim,startRace,keys,sampleAt,applyWeather,hit,GH,get W(){return W},get rec(){return rec},view(p,t){freeCam=p?[p,t]:null},render(){updateCamera(0);sky.position.copy(camera.position);updateLamps();updateFX();updatePlanes(0);composer.render()},PLN};
+window.__g={updateCamera,updatePlanes,TPL,get AC(){return AC},get AU(){return AU},MBUS,MUS,MTRACKS,musicTick,nextTrack,initAudio,updateAudio,nitroTrails,NET,drive,setVehicle,pickGfx,QA,composer,renderer,VEH,get VK(){return VK},get TOD(){return TOD},set TOD(v){TOD=v;envT=0},scene,pts,startCruise,goMenu,get mode(){return mode},CRZ:{get WO(){return WO},get CHASE(){return CHASE},COPS,startChase,FUJI,CR,CB,SCAM,cbAdd,cH,rivD,rivRaw,pondGet,PONDS,zk,zoneU,get RS(){return RS},get RB(){return RB},get nM(){return nM},TCH,RCH,TRAF,TRAIN,roadQuery,rAt,CR,terrainH,STN,cityAt,zoneW,COLL,get EV(){return EV},RIV,evStart,evSpawn,FIN,place:(i,o)=>{genRoad(RS[Math.min(i,nM-1)-RB].p.z+1400);placeOnRoad(i,o);streamCruise(999,999)},genRoad,villageAt},P,AIS,SHORTS,RAMPS,camera,get state(){return state},sim,startRace,keys,sampleAt,applyWeather,hit,GH,get W(){return W},get rec(){return rec},view(p,t){freeCam=p?[p,t]:null},render(){updateCamera(0);sky.position.copy(camera.position);updateLamps();updateFX();updatePlanes(0);composer.render()},PLN};
 </script>
 </body>
 </html>

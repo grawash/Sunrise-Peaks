@@ -22,6 +22,8 @@ Native settings already made:
 | Screen stays on | `FLAG_KEEP_SCREEN_ON` | `isIdleTimerDisabled` (`AppDelegate.swift`) |
 | Frame rate | asks for the screen's top refresh rate (90/120 Hz) | ProMotion is used automatically |
 
+**Checking performance on a phone:** Settings → FPS counter → Details shows the frame time, quality level, resolution, speed test result and graphics chip. Settings → Graphics → Auto runs the speed test again on the next drive.
+
 ## Ads (AdMob)
 
 `ads.config.json` holds the ad unit IDs and the rules for when ads show. For now it uses **Google's test ads**, which are safe to tap.
