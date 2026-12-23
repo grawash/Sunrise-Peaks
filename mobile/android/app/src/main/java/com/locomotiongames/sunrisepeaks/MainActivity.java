@@ -1,4 +1,4 @@
-package com.grawash.sunrisepeaks;
+package com.locomotiongames.sunrisepeaks;
 
 import android.os.Build;
 import android.os.Bundle;

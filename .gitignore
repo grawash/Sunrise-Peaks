@@ -8,3 +8,4 @@ mobile/android/local.properties
 mobile/ios/App/Pods/
 *.keystore
 *.jks
+website/dist/

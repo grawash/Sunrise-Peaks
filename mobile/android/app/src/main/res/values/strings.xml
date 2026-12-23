@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Sunrise Peaks</string>
     <string name="title_activity_main">Sunrise Peaks</string>
-    <string name="package_name">com.grawash.sunrisepeaks</string>
-    <string name="custom_url_scheme">com.grawash.sunrisepeaks</string>
+    <string name="package_name">com.locomotiongames.sunrisepeaks</string>
+    <string name="custom_url_scheme">com.locomotiongames.sunrisepeaks</string>
     <!-- AdMob app ID: Google's test ID until the real one is set (see README) -->
     <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
 </resources>
